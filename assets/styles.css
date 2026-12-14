@@ -47,8 +47,8 @@ p{margin:0}
 .top a{text-decoration:none}.top a:hover{text-decoration:underline}
 .hdr{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.96);backdrop-filter:saturate(1.2) blur(8px);border-bottom:1px solid transparent;transition:border-color .3s,box-shadow .3s}
 .hdr.scrolled{border-color:var(--line);box-shadow:0 6px 24px rgba(109,18,63,.06)}
-.hdr .wrap{display:flex;align-items:center;justify-content:space-between;gap:18px;height:78px;transition:height .3s}
-.hdr.scrolled .wrap{height:66px}
+.hdr .wrap{display:flex;align-items:center;justify-content:space-between;gap:18px;height:78px;}
+
 .brand{display:block;width:150px;color:var(--vinho);flex:none}
 .brand svg{display:block;width:100%;height:auto;aspect-ratio:816/460}
 .nav{display:flex;align-items:center;gap:0}
@@ -413,10 +413,9 @@ dialog.terms-d::backdrop{background:rgba(25,25,25,.55)}
 @media (max-width:600px){.ticker .it{padding-inline:20px;font-size:13px}.ticker .it b{font-size:20px}}
 @media (prefers-reduced-motion:reduce){.ticker{overflow-x:auto}.ticker .track{animation:none}.ticker .grp[aria-hidden]{display:none}}
 /* Logo do cabeçalho: cabe inteiro na altura da barra, centralizado */
-.hdr .brand{width:auto;height:62px;display:flex;align-items:center;transition:height .3s}
+.hdr .brand{width:auto;height:62px;display:flex;align-items:center}
 .hdr .brand svg{height:100%;width:auto}
-.hdr.scrolled .brand{height:54px}
-@media (max-width:600px){.hdr .brand{height:52px}.hdr.scrolled .brand{height:48px}}
+@media (max-width:600px){.hdr .brand{height:52px}}
 /* Menu completo na barra: textos mais compactos e botão só com ícone em telas médias */
 @media (min-width:1241px){
   .nav a{font-size:13.5px;padding:10px 8px}

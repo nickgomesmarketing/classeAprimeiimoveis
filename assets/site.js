@@ -16,7 +16,7 @@ $$(".ano").forEach(e => e.textContent = new Date().getFullYear());
 
 /* Cabeçalho, menu e submenu */
 const hdr = $("#hdr");
-const onScroll = () => hdr.classList.toggle("scrolled", window.scrollY > 10);
+const onScroll = () => { const y = window.scrollY; if (y > 24) hdr.classList.add("scrolled"); else if (y < 4) hdr.classList.remove("scrolled"); };
 addEventListener("scroll", onScroll, {passive:true}); onScroll();
 const burger = $("#burger");
 const setMenu = open => { document.body.classList.toggle("menu-open", open); burger.setAttribute("aria-expanded", open); burger.setAttribute("aria-label", open ? "Fechar menu" : "Abrir menu"); };
