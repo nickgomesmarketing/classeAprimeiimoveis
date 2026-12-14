@@ -381,13 +381,6 @@ dialog.terms-d::backdrop{background:rgba(25,25,25,.55)}
 .hero .ticker{background:var(--ink);border-color:var(--ink)}
 .hero .ticker .it b{font-family:var(--display);font-weight:700;letter-spacing:-.02em;font-size:19px}
 @media (max-width:600px){.hero .ticker .it b{font-size:17px}}
-/* Botão de WhatsApp em destaque no topo do início */
-.btn-hero-wa{background:#25D366;color:#0B3D22;font-weight:600;min-height:54px;padding:0 28px;box-shadow:0 10px 28px rgba(37,211,102,.35);position:relative}
-.btn-hero-wa .ico{width:20px;height:20px}
-.btn-hero-wa:hover{background:#2EE574;color:#0B3D22}
-.btn-hero-wa::after{content:"";position:absolute;inset:-4px;border-radius:999px;border:2px solid rgba(37,211,102,.6);animation:waPulse 2.4s ease-out infinite;pointer-events:none}
-@keyframes waPulse{0%{opacity:.9;transform:scale(1)}70%,100%{opacity:0;transform:scale(1.12)}}
-@media (prefers-reduced-motion:reduce){.btn-hero-wa::after{display:none}}
 /* Headline com efeito de máquina de escrever */
 .tw-h{position:relative}
 .tw-on .tw-ghost{visibility:hidden}
