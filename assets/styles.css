@@ -377,6 +377,9 @@ dialog.terms-d::backdrop{background:rgba(25,25,25,.55)}
 
 /* ===== Páginas internas e navegação ===== */
 .nav a.on{color:var(--vinho)}
+/* Título principal das páginas internas, no tamanho dos títulos de seção */
+h1{font-size:clamp(28px,3.4vw,40px);line-height:1.15}
+.sell h1,.brk h1{color:#fff}
 /* Faixa de indicadores na mesma fonte do site e em fundo preto */
 .hero .ticker{background:var(--ink);border-color:var(--ink)}
 .hero .ticker .it b{font-family:var(--display);font-weight:700;letter-spacing:-.02em;font-size:19px}
