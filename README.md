@@ -1,0 +1,41 @@
+# Classe A Prime Imóveis · site institucional
+
+Site da Classe A Prime Imóveis, imobiliária de assessoria imobiliária em Nova Odessa (SP) e região.
+Feito por Nick Gomes.
+
+## Páginas
+
+| Arquivo | Página |
+| --- | --- |
+| `index.html` | Início, com a prévia de cada parte do site |
+| `quem-somos.html` | Quem somos, como trabalhamos, valores, serviços e visão de futuro |
+| `imoveis.html` | Imóveis à venda, com filtro por tipo |
+| `simulador.html` | Simulador de financiamento (pelo imóvel ou pela renda) com envio para o WhatsApp |
+| `vender.html` | Anuncie ou avalie seu imóvel |
+| `equipe.html` | Equipe |
+| `depoimentos.html` | Depoimentos e entregas de chaves |
+| `conteudos.html` | Conteúdos |
+| `corretores.html` | Seja corretor parceiro |
+| `contato.html` | Dúvidas e contato |
+
+## Arquivos compartilhados
+
+- `assets/styles.css`: visual de todas as páginas (cores, tipografia, layout e animações).
+- `assets/site.js`: menu, animações, simulador, formulários, imóveis, perguntas frequentes e assistente virtual.
+- `assets/fonts/`: fontes hospedadas no próprio site (Plus Jakarta Sans e Playfair Display no texto; Yeseva One e Poppins só no logo).
+
+## Contatos usados no site
+
+- WhatsApp que recebe os formulários e a assistente: (19) 99224-4516 (`WA` no topo de `assets/site.js`).
+- E-mail: classeaprime.imiveis@gmail.com (confirmar a grafia).
+
+## Pendências antes de publicar
+
+- Fotos da Charlene, da equipe, dos imóveis e das entregas de chaves (hoje são espaços reservados).
+- Imóveis reais da carteira (hoje são 6 exemplos, na lista `IMOVEIS` de `assets/site.js`).
+- Nomes e CRECI da equipe e depoimentos por escrito dos clientes.
+- Confirmar o e-mail, a grafia Cemara/Semara e se as comissões dos corretores podem ficar públicas.
+
+## Publicação
+
+Site estático: basta publicar o conteúdo deste repositório na raiz do domínio (por exemplo, pela implantação automática do GitHub na Hostinger).

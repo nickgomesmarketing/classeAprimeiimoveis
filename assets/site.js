@@ -1,0 +1,321 @@
+/* Classe A Prime Imóveis · scripts compartilhados por todas as páginas */
+{
+const WA = "5519992244516";
+const waLink = t => "https://wa.me/" + WA + "?text=" + encodeURIComponent(t);
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const brl = n => isFinite(n) ? n.toLocaleString("pt-BR",{style:"currency",currency:"BRL",maximumFractionDigits:0}) : "R$ 0";
+const brl2 = n => isFinite(n) ? n.toLocaleString("pt-BR",{style:"currency",currency:"BRL",minimumFractionDigits:2,maximumFractionDigits:2}) : "R$ 0,00";
+const CIDADES = ["Nova Odessa","Americana","Santa Bárbara d'Oeste","Sumaré","Monte Mor","Paulínia","Hortolândia","Outra cidade"];
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const hasIO = "IntersectionObserver" in window;
+
+/* Links de WhatsApp e ano */
+$$("[data-wa]").forEach(a => a.href = waLink(a.dataset.wa));
+$$(".ano").forEach(e => e.textContent = new Date().getFullYear());
+
+/* Cabeçalho, menu e submenu */
+const hdr = $("#hdr");
+const onScroll = () => hdr.classList.toggle("scrolled", window.scrollY > 10);
+addEventListener("scroll", onScroll, {passive:true}); onScroll();
+const burger = $("#burger");
+const setMenu = open => { document.body.classList.toggle("menu-open", open); burger.setAttribute("aria-expanded", open); burger.setAttribute("aria-label", open ? "Fechar menu" : "Abrir menu"); };
+burger.addEventListener("click", () => setMenu(!document.body.classList.contains("menu-open")));
+const more = $("#more-b");
+if (more){
+  const box = more.parentElement;
+  const setMore = open => { box.classList.toggle("open", open); more.setAttribute("aria-expanded", open); };
+  more.addEventListener("click", e => { e.stopPropagation(); setMore(!box.classList.contains("open")); });
+  document.addEventListener("click", e => { if (!box.contains(e.target)) setMore(false); });
+  addEventListener("keydown", e => { if (e.key === "Escape") setMore(false); });
+}
+
+/* Headline com efeito de máquina de escrever */
+const tw = $(".tw-h");
+if (tw && !reduce){
+  const t = tw.querySelector(".tw-type"), full = t.dataset.text;
+  tw.classList.add("tw-on");
+  let i = 0;
+  const step = () => {
+    t.textContent = full.slice(0, ++i);
+    if (i < full.length){ const ch = full[i - 1]; setTimeout(step, (ch === " " ? 70 : 40) + Math.random() * 45); }
+    else setTimeout(() => tw.classList.add("tw-done"), 2600);
+  };
+  setTimeout(step, 400);
+}
+
+/* Revelar ao rolar */
+if (hasIO && !reduce){
+  const revObs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.remove("pre"); revObs.unobserve(e.target); } }), {rootMargin:"0px 0px -8% 0px"});
+  const vh = innerHeight;
+  $$(".rv").forEach(el => {
+    const sib = [...el.parentElement.children].filter(c => c.classList.contains("rv"));
+    const i = sib.indexOf(el); if (i > 0) el.style.transitionDelay = Math.min(i * 90, 360) + "ms";
+    if (el.getBoundingClientRect().top > vh * .92){ el.classList.add("pre"); revObs.observe(el); }
+  });
+}
+
+/* Contador e barras */
+const countUp = el => { const to = +el.dataset.count, pre = el.dataset.prefix || ""; if (reduce){ el.textContent = pre + to; return; } let t0; const step = t => { t0 ??= t; const p = Math.min((t - t0) / 1400, 1); el.textContent = pre + Math.round(to * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); };
+const fillBars = box => box.querySelectorAll("i[data-w]").forEach(i => i.style.width = (i.dataset.w / 60 * 100) + "%");
+const comps = $$(".comp");
+if (hasIO && !reduce){
+  const oneObs = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; if (e.target.dataset.count) countUp(e.target); else fillBars(e.target); oneObs.unobserve(e.target); }), {threshold:.35});
+  $$("[data-count]").forEach(el => oneObs.observe(el)); comps.forEach(c => oneObs.observe(c));
+} else comps.forEach(fillBars);
+
+/* Copiar */
+$$("[data-copy]").forEach(b => b.addEventListener("click", async () => {
+  const old = b.textContent;
+  try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = "Copiado"; } catch(e){ b.textContent = b.dataset.copy; }
+  setTimeout(() => b.textContent = old, 1800);
+}));
+
+/* Termos */
+const dlg = $("#terms");
+document.addEventListener("click", e => {
+  const t = e.target.closest("[data-terms]"); if (!t) return;
+  e.preventDefault();
+  if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", "");
+  const target = t.dataset.terms === "termos" ? $("#h-termos") : $("#h-priv");
+  setTimeout(() => target.scrollIntoView({block:"start"}), 30);
+});
+dlg.querySelector("[data-close]").addEventListener("click", () => dlg.close ? dlg.close() : dlg.removeAttribute("open"));
+dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+
+/* Campos em reais */
+const num = el => +String(el.value).replace(/\D/g, "") || 0;
+$$("[data-money]").forEach(el => el.addEventListener("input", () => { const n = num(el); el.value = n ? n.toLocaleString("pt-BR") : ""; }));
+const guard = (btn, err, checks) => btn.addEventListener("click", e => {
+  const bad = checks().find(c => !c.ok);
+  if (bad){ e.preventDefault(); $(err).textContent = bad.msg; bad.el && bad.el.focus(); } else $(err).textContent = "";
+});
+const parcela = (P, n, i, sis) => {
+  if (!P) return {first:0, last:0, total:0};
+  if (sis === "SAC"){ const A = P / n; return {first:A + P * i, last:A + A * i, total:P + i * A * n * (n + 1) / 2}; }
+  const f = P * i / (1 - Math.pow(1 + i, -n)); return {first:f, last:f, total:f * n};
+};
+
+/* Simulador completo */
+if ($("#sim-full")){
+  let mode = "imovel";
+  const tabs = {imovel:$("#t-imovel"), renda:$("#t-renda")};
+  const panes = {imovel:$("#p-imovel"), renda:$("#p-renda")};
+  Object.entries(tabs).forEach(([k, b]) => b.addEventListener("click", () => {
+    mode = k;
+    Object.entries(tabs).forEach(([k2, b2]) => b2.setAttribute("aria-selected", k2 === k));
+    Object.entries(panes).forEach(([k2, p]) => { p.hidden = k2 !== k; p.style.display = k2 === k ? "grid" : "none"; });
+    calc();
+  }));
+  const val = n => $("input[name=" + n + "]:checked").value;
+  let last = {};
+  const pre = new URLSearchParams(location.search);
+  if (pre.get("valor")) $("#s-valor").value = (+pre.get("valor")).toLocaleString("pt-BR");
+  if (pre.get("entrada")) $("#s-entrada").value = (+pre.get("entrada")).toLocaleString("pt-BR");
+  function calc(){
+    const n = +val("prazo") * 12, sis = val("sis"), ia = +$("#s-juros").value / 100, i = Math.pow(1 + ia, 1/12) - 1;
+    $("#s-juros-v").textContent = (+$("#s-juros").value).toLocaleString("pt-BR") + "%";
+    $("#sis-h").textContent = sis === "SAC" ? "Parcela começa maior e diminui." : "Parcela fixa do início ao fim.";
+    const warn = $("#o-warn"); warn.hidden = true;
+    let V, E, P, renda;
+    if (mode === "imovel"){
+      V = num($("#s-valor")); E = Math.min(num($("#s-entrada")), V); P = Math.max(V - E, 0);
+      const pct = V ? E / V * 100 : 0;
+      $("#s-pct").textContent = Math.round(pct) + "% do valor do imóvel";
+      if (V && pct < 20){ warn.hidden = false; warn.textContent = "Em geral, os bancos financiam até 80% do imóvel, então a entrada costuma ser de pelo menos 20%. No Minha Casa Minha Vida as regras podem ser outras: fale com a gente."; }
+    } else {
+      renda = num($("#s-renda")); E = num($("#s-entrada2"));
+      const pmt = renda * .3;
+      P = sis === "SAC" ? pmt / (1/n + i) : pmt * (1 - Math.pow(1 + i, -n)) / i;
+      V = E > 0 ? Math.min(P + E, E / .2) : 0;
+      if (E > 0 && P + E > E / .2){ P = V - E; warn.hidden = false; warn.textContent = "O valor foi limitado pela entrada: com " + brl(E) + " de entrada, o imóvel costuma ficar em até " + brl(E / .2) + ". Uma entrada maior ou o Minha Casa Minha Vida podem ampliar esse valor."; }
+      if (!E){ P = 0; warn.hidden = false; warn.textContent = "Informe quanto você tem para a entrada, incluindo FGTS, para estimar o valor do imóvel."; }
+    }
+    const r = parcela(P, n, i, sis);
+    const kv = $("#o-kv");
+    if (mode === "imovel"){
+      $("#o-k").textContent = "Primeira parcela estimada";
+      $("#o-big").textContent = brl2(r.first);
+      $("#o-sub").textContent = sis === "SAC" ? "Diminui ao longo do contrato até " + brl2(r.last) : "Parcela fixa durante " + n + " meses";
+      kv.innerHTML = `<div>Valor financiado<b>${brl(P)}</b></div><div>Renda familiar sugerida<b>${brl(r.first / .3)}</b></div><div>Número de parcelas<b>${n}</b></div><div>Total pago ao banco<b>${brl(r.total)}</b></div>`;
+    } else {
+      $("#o-k").textContent = "Imóvel de até";
+      $("#o-big").textContent = brl(V);
+      $("#o-sub").textContent = "Com parcela inicial de até " + brl2(r.first) + " (30% da renda)";
+      kv.innerHTML = `<div>Valor financiado<b>${brl(P)}</b></div><div>Entrada<b>${brl(E)}</b></div><div>Número de parcelas<b>${n}</b></div><div>Total pago ao banco<b>${brl(r.total)}</b></div>`;
+    }
+    last = {V, E, P, first:r.first, n, sis, ia, renda, mode};
+    updSimLink();
+  }
+  ["#s-valor","#s-entrada","#s-renda","#s-entrada2","#s-juros"].forEach(s => $(s).addEventListener("input", calc));
+  $$("input[name=prazo],input[name=sis]").forEach(r => r.addEventListener("change", calc));
+  const simMsg = () => {
+    const L = last, nome = $("#l-nome").value.trim();
+    const base = L.mode === "imovel"
+      ? `Valor do imóvel: ${brl(L.V)}\nEntrada (com FGTS): ${brl(L.E)}`
+      : `Renda familiar: ${brl(L.renda)}\nEntrada (com FGTS): ${brl(L.E)}\nImóvel estimado: até ${brl(L.V)}`;
+    return `Olá! Sou ${nome} e fiz uma simulação no site da Classe A Prime.\n\n${base}\nPrazo: ${L.n / 12} anos · ${L.sis === "SAC" ? "SAC" : "Price"}\nJuros de exemplo: ${(L.ia * 100).toLocaleString("pt-BR")}% ao ano\nPrimeira parcela estimada: ${brl2(L.first)}\nQuando pretendo comprar: ${$("#l-quando").value}\n\nQuero receber uma simulação real.`;
+  };
+  function updSimLink(){ $("#l-send").href = waLink(simMsg()); }
+  ["#l-nome","#l-quando"].forEach(s => $(s).addEventListener("input", updSimLink));
+  guard($("#l-send"), "#l-err", () => [
+    {ok: $("#l-nome").value.trim().length > 1, msg:"Informe o seu nome.", el:$("#l-nome")},
+    {ok: $("#l-aceite").checked, msg:"Para continuar, aceite a Política de Privacidade e os Termos de Uso.", el:$("#l-aceite")}
+  ]);
+  $("#f-sim").addEventListener("submit", e => e.preventDefault());
+  calc();
+}
+
+/* Simulador rápido do início */
+if ($("#mini")){
+  const mini = () => {
+    const V = num($("#m-valor")), E = Math.min(num($("#m-entrada")), V), i = Math.pow(1.115, 1/12) - 1;
+    const r = parcela(Math.max(V - E, 0), 360, i, "SAC");
+    $("#m-out").textContent = brl2(r.first);
+    $("#m-go").href = "simulador.html?valor=" + V + "&entrada=" + E;
+  };
+  ["#m-valor","#m-entrada"].forEach(s => $(s).addEventListener("input", mini));
+  mini();
+}
+
+/* Formulário de avaliação */
+if ($("#f-sell")){
+  $("#v-cidade").innerHTML = CIDADES.map(c => `<option>${c}</option>`).join("");
+  const v = n => $("input[name=" + n + "]:checked").value;
+  const sellMsg = () => `Olá! Sou ${$("#v-nome").value.trim()} e vim pelo site da Classe A Prime.\n\n${v("vobj")}.\nTipo de imóvel: ${$("#v-tipo").value}\nCidade: ${$("#v-cidade").value}\n\nPodem me ajudar com a avaliação?`;
+  const updSell = () => $("#v-send").href = waLink(sellMsg());
+  ["#v-nome","#v-tipo","#v-cidade"].forEach(s => $(s).addEventListener("input", updSell));
+  $$("input[name=vobj]").forEach(r => r.addEventListener("change", updSell));
+  updSell();
+  guard($("#v-send"), "#v-err", () => [
+    {ok: $("#v-nome").value.trim().length > 1, msg:"Informe o seu nome.", el:$("#v-nome")},
+    {ok: $("#v-aceite").checked, msg:"Para continuar, aceite a Política de Privacidade e os Termos de Uso.", el:$("#v-aceite")}
+  ]);
+  $("#f-sell").addEventListener("submit", e => e.preventDefault());
+}
+
+/* Imóveis de exemplo */
+const IMOVEIS = [
+  {t:"casa", tipo:"Casa em condomínio", cid:"Nova Odessa", nome:"Casa térrea com área gourmet", specs:["3 dorm. (1 suíte)","2 vagas","150 m²"], preco:890000},
+  {t:"apto", tipo:"Apartamento", cid:"Americana", nome:"Apartamento perto do centro", specs:["2 dorm.","1 vaga","58 m²"], preco:310000},
+  {t:"terreno", tipo:"Terreno", cid:"Nova Odessa", nome:"Lote plano em loteamento novo", specs:["300 m²","Pronto para construir"], preco:220000},
+  {t:"casa", tipo:"Casa", cid:"Sumaré", nome:"Casa com quintal", specs:["2 dorm.","2 vagas","90 m²"], preco:395000},
+  {t:"apto", tipo:"Lançamento na planta", cid:"Santa Bárbara d'Oeste", nome:"Apartamento com lazer completo", specs:["2 dorm.","1 vaga","52 m²"], preco:285000},
+  {t:"casa", tipo:"Casa em condomínio", cid:"Americana", nome:"Sobrado com piscina", specs:["4 dorm. (2 suítes)","4 vagas","280 m²"], preco:1650000}
+];
+const cards = $("#cards");
+if (cards){
+  const limit = +cards.dataset.limit || IMOVEIS.length;
+  const card = p => `<article class="card"><div class="ph"><svg class="casa-bg" viewBox="0 0 225 325"><use href="#casa"/></svg><span class="tag">Exemplo</span><span class="ph-label">Foto do imóvel</span></div><div class="b"><span class="loc">${p.tipo} · ${p.cid}</span><h3>${p.nome}</h3><div class="specs">${p.specs.map(s => `<span>${s}</span>`).join("")}</div><div class="act"><span class="price">${brl(p.preco)}</span><a href="${waLink(`Olá! Tenho interesse no imóvel "${p.nome}" (${p.tipo} em ${p.cid}), anunciado por ${brl(p.preco)} no site da Classe A Prime.`)}" target="_blank" rel="noopener">Tenho interesse<svg class="ico"><use href="#arrow"/></svg></a></div></div></article>`;
+  const render = f => cards.innerHTML = IMOVEIS.filter(p => f === "todos" || p.t === f).slice(0, limit).map(card).join("");
+  $$(".filters button").forEach(b => b.addEventListener("click", () => { $$(".filters button").forEach(x => x.setAttribute("aria-pressed", x === b)); render(b.dataset.f); }));
+  render("todos");
+}
+
+/* Perguntas frequentes */
+const FAQ = [
+  ["O que é assessoria imobiliária?","É um atendimento completo, antes, durante e depois do negócio. A gente não só mostra o imóvel: orienta, compara, explica documentos, financiamento e riscos, para você decidir com informação certa e segurança."],
+  ["O atendimento é direto com a Charlene?","O atendimento é feito pela equipe da Classe A Prime, formada e acompanhada pela Charlene, com os mesmos princípios, valores e visão da empresa. Você é atendido por um profissional preparado, com a supervisão de quem tem 15 anos de mercado."],
+  ["Vocês atendem só Nova Odessa?","Não. A sede é em Nova Odessa e atendemos toda a região: Americana, Santa Bárbara d'Oeste, Sumaré, Monte Mor, Paulínia e Hortolândia."],
+  ["Quais imóveis vocês trabalham?","Imóveis novos e usados, residenciais, comerciais e industriais, além de lançamentos em parceria com construtoras, incorporadoras e loteadoras da região."],
+  ["Vocês ajudam com financiamento?","Sim. Fazemos consultoria em financiamento, consórcio, leilão e investimentos. Ajudamos a entender o que cabe no seu bolso e a melhor forma de comprar, sem prometer aprovação, que depende do banco."],
+  ["Quero vender meu imóvel. Como funciona?","Avaliamos o imóvel, apresentamos uma estratégia de venda, cuidamos da apresentação, da divulgação e do atendimento aos interessados, e acompanhamos você até a assinatura. Comissão e condições são apresentadas com transparência no início."],
+  ["Vocês garantem a venda em um prazo?","Não. Ninguém pode garantir prazo de venda, valorização ou aprovação de financiamento, e a gente não promete o que não pode cumprir. O que garantimos é processo, apresentação, divulgação e atendimento."],
+  ["Preciso pagar alguma coisa para ser atendido?","Não. A primeira conversa e a assessoria inicial são sem custo e sem compromisso. Você só decide depois de entender tudo."],
+  ["Como começo?","Chame no WhatsApp (19) 99224-4516 ou fale com a assistente virtual aqui no site. Conte o que você procura e a nossa equipe agenda o primeiro atendimento."],
+  ["Por que escolher a Classe A Prime?","Porque aqui você não é pressionado, é orientado. A equipe é formada pela Charlene, fundadora nascida e conhecida em Nova Odessa, com 15 anos de mercado e passagem por construtoras da região."]
+];
+$$("[data-faq]").forEach(box => {
+  const ids = box.dataset.faq === "all" ? FAQ.map((_, k) => k) : box.dataset.faq.split(",").map(Number);
+  box.innerHTML = ids.map(k => `<details class="qa"><summary>${FAQ[k][0]}<i aria-hidden="true"></i></summary><div class="ans"><p>${FAQ[k][1]}</p></div></details>`).join("");
+});
+$$(".qa").forEach(d => {
+  const s = d.querySelector("summary"), a = d.querySelector(".ans");
+  s.addEventListener("click", e => {
+    if (reduce) return;
+    e.preventDefault();
+    if (d.open){ a.style.height = a.scrollHeight + "px"; requestAnimationFrame(() => a.style.height = "0px"); setTimeout(() => { d.open = false; a.style.height = ""; }, 340); }
+    else { d.open = true; const h = a.scrollHeight; a.style.height = "0px"; requestAnimationFrame(() => a.style.height = h + "px"); setTimeout(() => a.style.height = "", 360); }
+  });
+});
+
+/* Assistente virtual */
+const bot = $("#bot"), body = $("#bot-b"), inp = $("#bot-in"), send = $("#bot-send");
+let started = false, answers = {}, flow = [], stepIdx = 0, pending = null;
+const FLOWS = {
+  comprar:{label:"Quero comprar um imóvel", steps:[
+    {k:"Tipo de imóvel", q:"Que tipo de imóvel você procura?", o:["Casa","Casa em condomínio","Apartamento","Terreno"]},
+    {k:"Cidade", q:"Em qual cidade?", o:CIDADES},
+    {k:"Faixa de valor", q:"Qual faixa de valor você imagina?", o:["Até R$ 300 mil","R$ 300 a 600 mil","R$ 600 mil a 1 milhão","Acima de R$ 1 milhão","Ainda não sei"]},
+    {k:"Pagamento", q:"Pretende usar FGTS ou financiamento?", o:["FGTS e financiamento","Só financiamento","À vista","Ainda não sei"]}]},
+  vender:{label:"Quero vender ou avaliar meu imóvel", steps:[
+    {k:"Tipo de imóvel", q:"Que tipo de imóvel você quer vender ou avaliar?", o:["Casa","Casa em condomínio","Apartamento","Terreno","Comercial"]},
+    {k:"Cidade", q:"Em qual cidade fica o imóvel?", o:CIDADES},
+    {k:"Objetivo", q:"O que você precisa agora?", o:["Quero vender","Só uma avaliação","Ainda estou decidindo"]}]},
+  investir:{label:"Quero investir", steps:[
+    {k:"Interesse", q:"Que tipo de investimento te interessa?", o:["Lançamentos e na planta","Terrenos e loteamentos","Imóveis para renda","Leilão","Quero orientação"]},
+    {k:"Faixa de valor", q:"Quanto pretende investir, mais ou menos?", o:["Até R$ 300 mil","R$ 300 a 600 mil","Acima de R$ 600 mil","Prefiro conversar"]}]},
+  financiar:{label:"Tenho dúvidas sobre financiamento", steps:[
+    {k:"Assunto", q:"Sobre o que é a sua dúvida?", o:["Uso do FGTS","Minha Casa Minha Vida","Quanto consigo financiar","Consórcio"], hint:true}]},
+  corretor:{label:"Quero ser corretor parceiro", steps:[
+    {k:"Situação", q:"Que bom! Qual é a sua situação hoje?", o:["Já sou corretor(a) com CRECI","Estou estudando para o CRECI","Quero começar na profissão"]},
+    {k:"Cidade", q:"Em qual cidade você mora?", o:CIDADES}]}
+};
+const scrollB = () => body.scrollTop = body.scrollHeight;
+const add = (txt, who) => { const m = document.createElement("div"); m.className = "msg " + who; m.textContent = txt; body.appendChild(m); scrollB(); return m; };
+const say = (txt, then) => {
+  const t = document.createElement("div"); t.className = "msg b typing"; t.innerHTML = "<i></i><i></i><i></i>"; body.appendChild(t); scrollB();
+  setTimeout(() => { t.remove(); add(txt, "b"); then && then(); }, reduce ? 0 : 650);
+};
+const options = (list, cb) => {
+  const w = document.createElement("div"); w.className = "opts";
+  list.forEach(o => { const b = document.createElement("button"); b.type = "button"; b.textContent = o.label || o; b.addEventListener("click", () => { w.remove(); add(o.label || o, "u"); cb(o.value || o); }); w.appendChild(b); });
+  body.appendChild(w); scrollB();
+};
+const askText = (ph, cb) => { inp.disabled = send.disabled = false; inp.placeholder = ph; inp.value = ""; inp.focus(); pending = cb; };
+$("#bot-f").addEventListener("submit", e => {
+  e.preventDefault(); const v = inp.value.trim(); if (!v || !pending) return;
+  add(v, "u"); inp.value = ""; inp.disabled = send.disabled = true; inp.placeholder = "Escolha uma opção acima";
+  const cb = pending; pending = null; cb(v);
+});
+function startBot(){
+  body.innerHTML = ""; answers = {};
+  say("Olá! Sou a assistente virtual da Classe A Prime Imóveis.", () =>
+    say("Em poucas perguntas eu entendo o que você procura e já deixo a conversa pronta para a nossa equipe. Como posso ajudar?", () =>
+      options(Object.entries(FLOWS).map(([k, f]) => ({label:f.label, value:k})), k => { answers.Assunto0 = FLOWS[k].label; flow = FLOWS[k].steps; stepIdx = 0; nextStep(); })));
+}
+function nextStep(){
+  if (stepIdx < flow.length){
+    const s = flow[stepIdx];
+    say(s.q, () => options(s.o, v => {
+      answers[s.k] = v; stepIdx++;
+      if (s.hint && v === "Quanto consigo financiar") say("Dica: o simulador do site mostra uma estimativa na hora, na aba Simulador. Vou também passar sua dúvida para a equipe.", nextStep);
+      else nextStep();
+    }));
+  } else say("Perfeito. Como você se chama?", () => askText("Digite seu nome", nome => { answers.nome = nome; consent(); }));
+}
+function consent(){
+  say(`Obrigada, ${answers.nome.split(" ")[0]}! Para enviar sua conversa à equipe, preciso que você aceite a nossa política.`, () => {
+    const w = document.createElement("label"); w.className = "terms";
+    w.innerHTML = `<input type="checkbox" id="bot-aceite"><span>Li e aceito a <button type="button" data-terms>Política de Privacidade e os Termos de Uso</button>.</span>`;
+    body.appendChild(w); scrollB();
+    w.querySelector("input").addEventListener("change", ev => { if (ev.target.checked){ ev.target.disabled = true; finish(); } });
+  });
+}
+function finish(){
+  const lines = Object.entries(answers).filter(([k]) => k !== "nome" && k !== "Assunto0").map(([k, v]) => `${k}: ${v}`);
+  const msg = `Olá! Sou ${answers.nome} e falei com a assistente do site da Classe A Prime.\n\n${answers.Assunto0}.\n${lines.join("\n")}\n\nPodem me atender?`;
+  say("Pronto! Toque no botão abaixo para abrir o WhatsApp com a sua mensagem já escrita. O contato só é concluído quando você enviar por lá.", () => {
+    const w = document.createElement("div"); w.className = "opts";
+    w.innerHTML = `<a class="go" href="${waLink(msg)}" target="_blank" rel="noopener"><svg class="ico"><use href="#wa"/></svg>Abrir WhatsApp</a><button type="button" class="restart">Começar de novo</button>`;
+    body.appendChild(w); scrollB();
+    w.querySelector(".restart").addEventListener("click", startBot);
+  });
+}
+const openBot = () => { document.body.classList.add("bot-open"); bot.setAttribute("aria-hidden", "false"); $("#bot-fab").setAttribute("aria-expanded", "true"); if (!started){ started = true; startBot(); } setTimeout(() => $("#bot-x").focus(), 50); };
+const closeBot = () => { document.body.classList.remove("bot-open"); bot.setAttribute("aria-hidden", "true"); $("#bot-fab").setAttribute("aria-expanded", "false"); $("#bot-fab").focus(); };
+$("#bot-fab").addEventListener("click", openBot);
+$("#bot-x").addEventListener("click", closeBot);
+$$("[data-open-bot]").forEach(b => b.addEventListener("click", openBot));
+addEventListener("keydown", e => { if (e.key === "Escape" && document.body.classList.contains("bot-open")) closeBot(); });
+}
