@@ -670,3 +670,6 @@ h1{font-size:clamp(28px,3.4vw,40px);line-height:1.15}
 /* Foto do Quem somos: o zoom de entrada fica dentro da moldura (sem vazar a tela) */
 .about-photo{overflow:hidden;box-shadow:18px 18px 0 -1px var(--rose),18px 18px 0 0 var(--mauve)}
 .about-photo.frame::before{display:none}
+/* Headline sempre em duas linhas: no layout empilhado, a letra acompanha a largura da tela */
+.tw-ghost,.tw-type{white-space:pre-line}
+@media (max-width:860px){.hero h1{max-width:none;font-size:min(46px,calc((100vw - 40px) / 13.8))}}
