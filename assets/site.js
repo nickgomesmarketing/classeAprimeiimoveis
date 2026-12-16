@@ -483,9 +483,20 @@ const hi = $("#bot-hi");
 function hideHi(remember){ if (!hi) return; hi.classList.remove("show"); setTimeout(() => hi.hidden = true, 300); if (remember){ try { sessionStorage.setItem("prime-hi", "1"); } catch(e){} } }
 if (hi){
   let seen = false; try { seen = sessionStorage.getItem("prime-hi") === "1"; } catch(e){}
-  if (!seen) setTimeout(() => { if (document.body.classList.contains("bot-open")) return; hi.hidden = false; requestAnimationFrame(() => hi.classList.add("show")); }, reduce ? 1200 : 3500);
+  const showHi = () => { if (document.body.classList.contains("bot-open") || document.body.classList.contains("ck-open")) return; hi.hidden = false; requestAnimationFrame(() => hi.classList.add("show")); };
+  if (!seen){ setTimeout(showHi, reduce ? 1200 : 3500); addEventListener("ck-done", () => setTimeout(showHi, 1500), {once:true}); }
   $("#bot-hi-t").addEventListener("click", openBot);
   $("#bot-hi-x").addEventListener("click", () => hideHi(true));
+}
+/* Aviso de cookies e privacidade (LGPD) */
+const ck = $("#ck");
+if (ck){
+  let choice = null; try { choice = localStorage.getItem("cap-consent"); } catch(e){}
+  if (!choice){ setTimeout(() => { ck.hidden = false; document.body.classList.add("ck-open"); requestAnimationFrame(() => ck.classList.add("show")); }, 900); }
+  const done = v => { try { localStorage.setItem("cap-consent", v + "|" + new Date().toISOString().slice(0, 10)); } catch(e){}
+    ck.classList.remove("show"); document.body.classList.remove("ck-open"); setTimeout(() => ck.hidden = true, 350); dispatchEvent(new Event("ck-done")); };
+  $("#ck-all").addEventListener("click", () => done("todos"));
+  $("#ck-ess").addEventListener("click", () => done("essenciais"));
 }
 $("#bot-x").addEventListener("click", closeBot);
 $$("[data-open-bot]").forEach(b => b.addEventListener("click", openBot));
