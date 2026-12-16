@@ -1279,3 +1279,29 @@ h1{font-size:clamp(28px,3.4vw,40px);line-height:1.15}
 .t2{max-width:none!important;font-size:min(var(--mx,54px),calc(100cqi / var(--n)))!important;line-height:1.08}
 .t2 .nw{display:block;white-space:nowrap}
 @media (max-width:900px){.qs-g{grid-template-columns:minmax(0,1fr)}}
+
+/* ===== Início no padrão das outras abas ===== */
+.pg-index .paths2{background:#fff}
+.pg-index .props{background:var(--rose)}
+.pg-index .about-p{background:#fff}
+.pg-index .svc2{background:var(--rose)}
+.pg-index .fc-ico{background:var(--vinho);color:#fff;border-radius:14px}
+/* Três caminhos: cards no estilo novo, o do meio em destaque */
+.jcard{border:1px solid var(--line);border-radius:22px;box-shadow:0 18px 40px -24px rgba(25,25,25,.18)}
+.jcard:hover{box-shadow:0 30px 60px -24px rgba(109,18,63,.3)}
+.jcard:nth-child(2){background:radial-gradient(120% 140% at 0% 0%,var(--vinho-3),var(--vinho) 55%,#4B0C2A);border-color:var(--vinho);color:#fff;box-shadow:0 30px 60px -24px rgba(109,18,63,.5)}
+.jcard:nth-child(2) h3{color:#fff}.jcard:nth-child(2) p{color:#EBD3DE}
+.jcard:nth-child(2) .k{color:#E7B9CE}
+.jcard:nth-child(2) .num{color:rgba(255,255,255,.5)}
+.jcard:nth-child(2) .fc-ico{background:#fff;color:var(--vinho)}
+.jcard:nth-child(2) .chips li{background:rgba(255,255,255,.12);color:#fff}
+.jcard:nth-child(2) .btn{background:#fff;color:var(--vinho);border-color:#fff}
+.jcard:nth-child(2) .btn:hover{background:var(--rose)}
+/* O que fazemos: cards brancos sobre o rosado */
+.fcard{border:1px solid var(--line);border-radius:22px;box-shadow:0 18px 40px -24px rgba(25,25,25,.15)}
+.fcard:hover .fc-ico{background:#fff;color:var(--vinho)}
+/* Conteúdos do início com o mesmo card da aba Conteúdos */
+.pcs-home{grid-template-columns:repeat(3,minmax(0,1fr))}
+.pcs-home .pc{text-decoration:none}
+@media (max-width:900px){.pcs-home{grid-template-columns:minmax(0,1fr)}}
+.brk2-txt{container-type:inline-size}
