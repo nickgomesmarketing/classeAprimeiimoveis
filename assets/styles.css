@@ -1401,3 +1401,16 @@ h1{font-size:clamp(28px,3.4vw,40px);line-height:1.15}
   .qs-tl li{padding:0 0 0 38px}
   .qs-tl li::before{left:0;top:3px}
 }
+/* Linhas do tempo: conector de bolinha a bolinha e textos alinhados no topo */
+.qs-tl li{align-content:start}
+.qs-tl::before{display:none}
+.qs-tl li:not(:last-child)::after{content:"";position:absolute;left:10px;top:15px;width:calc(100% + 16px);height:2px;background:linear-gradient(90deg,var(--vinho),var(--mauve));transform-origin:left;transition:transform 1s cubic-bezier(.6,0,.2,1) .2s;z-index:-1}
+.qs-tl li{z-index:0}
+.qs-tl li:nth-child(2)::after{transition-delay:.7s}.qs-tl li:nth-child(3)::after{transition-delay:1.2s}
+.qs-tl.pre li::after{transform:scaleX(0)}
+@media (max-width:760px){
+  .qs-tl li:not(:last-child)::after{left:9px;top:13px;width:2px;height:100%;background:linear-gradient(180deg,var(--vinho),var(--mauve));transform-origin:top}
+  .qs-tl.pre li::after{transform:scaleY(0)}
+}
+.vd-steps li:not(:last-child)::after{left:22px;width:2px}
+@media (max-width:760px){.qs-tl li:not(:last-child)::after{height:calc(100% + 16px)}}
