@@ -1355,3 +1355,36 @@ h1{font-size:clamp(28px,3.4vw,40px);line-height:1.15}
 /* Nova headline: cabe em duas linhas em todas as larguras */
 @media (min-width:861px){.hero h1{font-size:clamp(28px,2.95vw,44px)}}
 @media (max-width:860px){.hero h1{font-size:min(44px,calc((100vw - 40px) / 15))}}
+
+/* ===== Ajustes do celular ===== */
+/* Cabeçalho sólido: nada aparece por trás ao rolar */
+.hdr{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}
+/* Títulos em duas linhas: alternativa para navegadores sem unidade cqi */
+.t2{font-size:min(var(--mx,54px),calc((100vw - 40px) / var(--n)))!important;line-height:1.14}
+@media (min-width:901px){.t2{font-size:min(var(--mx,54px),calc(min(100vw,1200px) * .5 / var(--n)))!important}}
+@supports (width:1cqi){.t2{font-size:min(var(--mx,54px),calc(100cqi / var(--n)))!important}}
+.eq-intro h1,.ab-h,.im-head h1{line-height:1.14}
+/* Imóveis: título em duas linhas no celular, uma no computador */
+.im-head h1 .nwm{white-space:nowrap}
+@media (max-width:860px){.im-head h1{font-size:min(40px,calc((100vw - 40px) / 13.6))}.im-head h1 .nwm{display:block}}
+/* Selo de imagem ilustrativa não encosta na etiqueta do destaque */
+.card-feat .ph .ilus{top:auto;bottom:14px;right:14px}
+/* Aspas dos depoimentos com respiro */
+.d-mk{display:block;margin-bottom:4px}
+@media (max-width:600px){
+  .bot-fab{width:52px;height:52px;min-height:52px;padding:5px;right:14px;bottom:14px}
+  .bot-fab .av{width:42px;height:42px}
+  body.menu-open .bot-fab,body.menu-open .bot-hi{opacity:0;pointer-events:none}
+  .foot .legal .wrap,.legal .wrap{padding-bottom:78px}
+  .btn{line-height:1.25;text-align:center}
+  .jcard .btn,.cta2-form .btn-big,.s4-ctas .btn{padding-inline:18px;font-size:14.5px}
+  .hero h1{line-height:1.12}
+}
+/* Assistente em tela cheia no celular (nada aparece por trás) */
+@media (max-width:600px){
+  .bot{inset:0;right:0;bottom:0;width:100%;height:100%;height:100dvh;border-radius:0;z-index:90;transform:translateY(24px)}
+  body.bot-open{overflow:hidden}
+  .bot-open .bot{transform:none}
+}
+@media (max-width:600px){.hero .eyebrow{font-size:11px;letter-spacing:.08em}}
+.im-head h1,.sm-head h1{max-width:none}
