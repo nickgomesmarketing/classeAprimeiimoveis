@@ -1341,3 +1341,14 @@ h1{font-size:clamp(28px,3.4vw,40px);line-height:1.15}
   .nav a{transition:background .25s,color .25s,padding .25s}
   .nav a:hover,.nav a.on{color:var(--vinho);background:var(--rose);padding-left:14px;box-shadow:inset 3px 0 0 var(--vinho)}
 }
+
+/* Início: bloco da Charlene mais organizado */
+.ab-h{font-size:clamp(26px,3.4vw,46px);line-height:1.1;letter-spacing:-.02em;margin-bottom:clamp(26px,3vw,40px)}
+@media (min-width:861px){.ab-h{white-space:nowrap;font-size:min(46px,calc((min(100vw,1200px) - 40px) / 24.8))}}
+.ab-g{align-items:center}
+.ab-txt{display:grid;gap:20px;align-content:center}
+.ab-lead{font-size:clamp(18px,1.6vw,21px);line-height:1.5;color:var(--ink);font-weight:500;max-width:46ch}
+.ab-p{font-size:15.5px;line-height:1.7;color:var(--muted);max-width:52ch}
+.ab-quote{margin:8px 0 4px;background:var(--rose);border:1px solid var(--line);border-left:4px solid var(--vinho);border-radius:16px;padding:22px 24px;font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:clamp(18px,1.6vw,22px);line-height:1.45;color:var(--vinho)}
+.ab-quote cite{display:block;margin-top:10px;font-family:var(--body);font-style:normal;font-size:13px;color:var(--muted)}
+.ab-btn{justify-self:start;margin-top:4px}
