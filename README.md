@@ -22,6 +22,9 @@ Feito por Nick Gomes.
 
 - `assets/styles.css`: visual de todas as páginas (cores, tipografia, layout e animações).
 - `assets/site.js`: menu, animações, simulador, formulários, imóveis, perguntas frequentes e assistente virtual.
+- `assets/img/`: fotos da Charlene, favicon (`favicon.svg`, `favicon-32.png`, `apple-touch-icon.png`) e ícones 192/512. O `favicon.ico` também fica na raiz.
+- O logo do cabeçalho e do rodapé é vetorial (letras em contorno), definido no `<symbol id="logo">` de cada página.
+- Assistente virtual: se chama **Prime** e mostra um balão de boas-vindas uma vez por visita.
 - `assets/fonts/`: fontes hospedadas no próprio site (Plus Jakarta Sans e Playfair Display no texto; Yeseva One e Poppins só no logo).
 
 ## Contatos usados no site

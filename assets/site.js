@@ -222,7 +222,7 @@ const FAQ = [
   ["Quero vender meu imóvel. Como funciona?","Avaliamos o imóvel, apresentamos uma estratégia de venda, cuidamos da apresentação, da divulgação e do atendimento aos interessados, e acompanhamos você até a assinatura. Comissão e condições são apresentadas com transparência no início."],
   ["Vocês garantem a venda em um prazo?","Não. Ninguém pode garantir prazo de venda, valorização ou aprovação de financiamento, e a gente não promete o que não pode cumprir. O que garantimos é processo, apresentação, divulgação e atendimento."],
   ["Preciso pagar alguma coisa para ser atendido?","Não. A primeira conversa e a assessoria inicial são sem custo e sem compromisso. Você só decide depois de entender tudo."],
-  ["Como começo?","Chame no WhatsApp (19) 99224-4516 ou fale com a assistente virtual aqui no site. Conte o que você procura e a nossa equipe agenda o primeiro atendimento."],
+  ["Como começo?","Chame no WhatsApp (19) 99224-4516 ou fale com o Prime, nosso assistente virtual, aqui no site. Conte o que você procura e a nossa equipe agenda o primeiro atendimento."],
   ["Por que escolher a Classe A Prime?","Porque aqui você não é pressionado, é orientado. A equipe é formada pela Charlene, fundadora nascida e conhecida em Nova Odessa, com 15 anos de mercado e passagem por construtoras da região."]
 ];
 $$("[data-faq]").forEach(box => {
@@ -280,7 +280,7 @@ $("#bot-f").addEventListener("submit", e => {
 });
 function startBot(){
   body.innerHTML = ""; answers = {};
-  say("Olá! Sou a assistente virtual da Classe A Prime Imóveis.", () =>
+  say("Olá! Eu sou o Prime, assistente virtual da Classe A Prime Imóveis.", () =>
     say("Em poucas perguntas eu entendo o que você procura e já deixo a conversa pronta para a nossa equipe. Como posso ajudar?", () =>
       options(Object.entries(FLOWS).map(([k, f]) => ({label:f.label, value:k})), k => { answers.Assunto0 = FLOWS[k].label; flow = FLOWS[k].steps; stepIdx = 0; nextStep(); })));
 }
@@ -295,7 +295,7 @@ function nextStep(){
   } else say("Perfeito. Como você se chama?", () => askText("Digite seu nome", nome => { answers.nome = nome; consent(); }));
 }
 function consent(){
-  say(`Obrigada, ${answers.nome.split(" ")[0]}! Para enviar sua conversa à equipe, preciso que você aceite a nossa política.`, () => {
+  say(`Obrigado, ${answers.nome.split(" ")[0]}! Para enviar sua conversa à equipe, preciso que você aceite a nossa política.`, () => {
     const w = document.createElement("label"); w.className = "terms";
     w.innerHTML = `<input type="checkbox" id="bot-aceite"><span>Li e aceito a <button type="button" data-terms>Política de Privacidade e os Termos de Uso</button>.</span>`;
     body.appendChild(w); scrollB();
@@ -304,7 +304,7 @@ function consent(){
 }
 function finish(){
   const lines = Object.entries(answers).filter(([k]) => k !== "nome" && k !== "Assunto0").map(([k, v]) => `${k}: ${v}`);
-  const msg = `Olá! Sou ${answers.nome} e falei com a assistente do site da Classe A Prime.\n\n${answers.Assunto0}.\n${lines.join("\n")}\n\nPodem me atender?`;
+  const msg = `Olá! Sou ${answers.nome} e falei com o Prime, assistente do site da Classe A Prime.\n\n${answers.Assunto0}.\n${lines.join("\n")}\n\nPodem me atender?`;
   say("Pronto! Toque no botão abaixo para abrir o WhatsApp com a sua mensagem já escrita. O contato só é concluído quando você enviar por lá.", () => {
     const w = document.createElement("div"); w.className = "opts";
     w.innerHTML = `<a class="go" href="${waLink(msg)}" target="_blank" rel="noopener"><svg class="ico"><use href="#wa"/></svg>Abrir WhatsApp</a><button type="button" class="restart">Começar de novo</button>`;
@@ -312,9 +312,18 @@ function finish(){
     w.querySelector(".restart").addEventListener("click", startBot);
   });
 }
-const openBot = () => { document.body.classList.add("bot-open"); bot.setAttribute("aria-hidden", "false"); $("#bot-fab").setAttribute("aria-expanded", "true"); if (!started){ started = true; startBot(); } setTimeout(() => $("#bot-x").focus(), 50); };
+const openBot = () => { hideHi(true); document.body.classList.add("bot-open"); bot.setAttribute("aria-hidden", "false"); $("#bot-fab").setAttribute("aria-expanded", "true"); if (!started){ started = true; startBot(); } setTimeout(() => $("#bot-x").focus(), 50); };
 const closeBot = () => { document.body.classList.remove("bot-open"); bot.setAttribute("aria-hidden", "true"); $("#bot-fab").setAttribute("aria-expanded", "false"); $("#bot-fab").focus(); };
 $("#bot-fab").addEventListener("click", openBot);
+/* Balão de boas-vindas do Prime: aparece alguns segundos depois de entrar, uma vez por visita */
+const hi = $("#bot-hi");
+function hideHi(remember){ if (!hi) return; hi.classList.remove("show"); setTimeout(() => hi.hidden = true, 300); if (remember){ try { sessionStorage.setItem("prime-hi", "1"); } catch(e){} } }
+if (hi){
+  let seen = false; try { seen = sessionStorage.getItem("prime-hi") === "1"; } catch(e){}
+  if (!seen) setTimeout(() => { if (document.body.classList.contains("bot-open")) return; hi.hidden = false; requestAnimationFrame(() => hi.classList.add("show")); }, reduce ? 1200 : 3500);
+  $("#bot-hi-t").addEventListener("click", openBot);
+  $("#bot-hi-x").addEventListener("click", () => hideHi(true));
+}
 $("#bot-x").addEventListener("click", closeBot);
 $$("[data-open-bot]").forEach(b => b.addEventListener("click", openBot));
 addEventListener("keydown", e => { if (e.key === "Escape" && document.body.classList.contains("bot-open")) closeBot(); });

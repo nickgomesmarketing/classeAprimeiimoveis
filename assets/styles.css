@@ -643,3 +643,19 @@ h1{font-size:clamp(28px,3.4vw,40px);line-height:1.15}
 .hp3-photo figcaption span{color:var(--muted);font-size:12.5px}
 @media (max-width:860px){.art3{max-width:320px}}
 @media (prefers-reduced-motion:reduce){.hp3 path{stroke-dashoffset:0}.hp3-photo img,.hp3-photo figcaption{opacity:1}}
+/* Logo vetorial: um pouco maior no cabeçalho, linhas da casa mais firmes no rodapé */
+.hdr .brand{height:68px}
+@media (max-width:600px){.hdr .brand{height:56px}}
+.foot .brand{--hw:1.6px}
+/* Prime: balão de boas-vindas ao lado do botão */
+.bot-fab .lbl{font-weight:600}
+.bot-hi{position:fixed;right:max(18px,env(safe-area-inset-right,0px));bottom:calc(max(18px,env(safe-area-inset-bottom,0px)) + 72px);z-index:59;width:min(300px,calc(100vw - 36px));background:#fff;border-radius:16px 16px 4px 16px;box-shadow:0 20px 50px rgba(25,25,25,.22);border:1px solid var(--line);opacity:0;transform:translateY(12px) scale(.96);transform-origin:bottom right;transition:opacity .35s,transform .35s cubic-bezier(.2,.8,.2,1)}
+.bot-hi.show{opacity:1;transform:none}
+.bot-hi::after{content:"";position:absolute;right:26px;bottom:-7px;width:14px;height:14px;background:#fff;border-right:1px solid var(--line);border-bottom:1px solid var(--line);transform:rotate(45deg)}
+.bot-hi-t{all:unset;display:block;cursor:pointer;padding:14px 38px 14px 16px;font:400 14px/1.5 var(--body);color:var(--text)}
+.bot-hi-t b{color:var(--vinho);font-weight:700;display:block;margin-bottom:2px}
+.bot-hi-t:focus-visible{outline:2px solid var(--vinho);outline-offset:2px;border-radius:16px}
+.bot-hi-x{position:absolute;top:6px;right:6px;width:30px;height:30px;border:0;border-radius:50%;background:transparent;color:var(--muted);font-size:18px;cursor:pointer}
+.bot-hi-x:hover{background:var(--rose)}
+.bot-open .bot-hi{display:none}
+@media (max-width:600px){.bot-hi{bottom:calc(max(18px,env(safe-area-inset-bottom,0px)) + 66px)}}
