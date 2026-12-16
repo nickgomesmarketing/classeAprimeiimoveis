@@ -167,6 +167,113 @@ if ($("#sim-full")){
   calc();
 }
 
+/* Simulador Prime (página do simulador) */
+if ($("#sim2")){
+  const S = id => $("#" + id);
+  const mode = () => $("input[name=s2m]:checked").value;
+  const pz = () => +$("input[name=s2p]:checked").value;
+  const sis = () => $("input[name=s2s]:checked").value;
+  const pre = new URLSearchParams(location.search);
+  if (pre.get("valor")) S("s2-valor").value = (+pre.get("valor")).toLocaleString("pt-BR");
+  if (pre.get("entrada")) S("s2-ent").value = (+pre.get("entrada")).toLocaleString("pt-BR");
+  const setMoney = (el, n) => el.value = n ? Math.round(n).toLocaleString("pt-BR") : "";
+  const rate = () => { const ia = +S("s2-juros").value / 100; return {ia, i: Math.pow(1 + ia, 1/12) - 1}; };
+  let last = {};
+  // ligação entre campo de valor e régua
+  S("s2-valor-r").addEventListener("input", e => { const V = +e.target.value, p = +S("s2-ent-r").value; setMoney(S("s2-valor"), V); setMoney(S("s2-ent"), V * p / 100); calc(); });
+  S("s2-valor").addEventListener("input", () => { S("s2-valor-r").value = num(S("s2-valor")); calc(); });
+  S("s2-ent-r").addEventListener("input", e => { setMoney(S("s2-ent"), num(S("s2-valor")) * e.target.value / 100); calc(); });
+  S("s2-ent").addEventListener("input", () => { const V = num(S("s2-valor")); S("s2-ent-r").value = V ? Math.round(num(S("s2-ent")) / V * 100) : 0; calc(); });
+  S("s2-renda-r").addEventListener("input", e => { setMoney(S("s2-renda"), +e.target.value); calc(); });
+  S("s2-renda").addEventListener("input", () => { S("s2-renda-r").value = num(S("s2-renda")); calc(); });
+  S("s2-ent2-r").addEventListener("input", e => { setMoney(S("s2-ent2"), +e.target.value); calc(); });
+  S("s2-ent2").addEventListener("input", () => { S("s2-ent2-r").value = num(S("s2-ent2")); calc(); });
+  ["s2-renda1","s2-juros"].forEach(id => S(id).addEventListener("input", calc));
+  $$("input[name=s2m],input[name=s2p],input[name=s2s]").forEach(r => r.addEventListener("change", calc));
+  const paintRange = r => { const p = (r.value - r.min) / (r.max - r.min) * 100; r.style.setProperty("--p", p + "%"); };
+
+  function scenario(m, n, sisv){
+    const {i} = rate();
+    if (m === "imovel"){
+      const V = num(S("s2-valor")), E = Math.min(num(S("s2-ent")), V), P = Math.max(V - E, 0);
+      return {V, E, P, r: parcela(P, n, i, sisv), renda: num(S("s2-renda1"))};
+    }
+    const renda = num(S("s2-renda")), E = num(S("s2-ent2")), pmt = renda * .3;
+    let P = sisv === "SAC" ? pmt / (1/n + i) : pmt * (1 - Math.pow(1 + i, -n)) / i;
+    let V = E > 0 ? Math.min(P + E, E / .2) : 0; let lim = false;
+    if (E > 0 && P + E > E / .2){ P = V - E; lim = true; }
+    if (!E) P = 0;
+    return {V, E, P, r: parcela(P, n, i, sisv), renda, lim};
+  }
+  function curve(P, n, i, sisv){
+    const pts = []; for (let k = 0; k <= 24; k++){ const m = Math.round(k / 24 * (n - 1)); let v;
+      if (sisv === "SAC"){ const A = P / n; v = A + (P - A * m) * i; } else v = P * i / (1 - Math.pow(1 + i, -n));
+      pts.push(v); } return pts;
+  }
+  function calc(){
+    const m = mode(), n = pz() * 12, sv = sis(), {ia, i} = rate();
+    S("s2-p-imovel").hidden = m !== "imovel"; S("s2-p-renda").hidden = m !== "renda";
+    S("s2-juros-v").textContent = (+S("s2-juros").value).toLocaleString("pt-BR") + "%";
+    S("s2-sis-h").textContent = sv === "SAC" ? "Parcela começa maior e diminui." : "Parcela fixa do início ao fim.";
+    $$("#sim2 input[type=range]").forEach(paintRange);
+    const c = scenario(m, n, sv);
+    // prazos com a parcela de cada opção
+    $$("[data-pz]").forEach(el => { const cc = scenario(m, +el.dataset.pz * 12, sv); el.textContent = m === "imovel" ? brl(cc.r.first) + "/mês" : "até " + brl(cc.V); });
+    const warn = S("s2-warn"); warn.hidden = true;
+    const ep = c.V ? Math.round(c.E / c.V * 100) : 0;
+    if (m === "imovel"){
+      S("s2-ent-pct").textContent = ep + "%";
+      S("s2-k").textContent = "Primeira parcela estimada";
+      S("s2-big").textContent = brl2(c.r.first);
+      S("s2-sub").textContent = sv === "SAC" ? "Diminui até " + brl2(c.r.last) + " no fim do contrato" : "Fixa durante as " + n + " parcelas";
+      if (c.V && ep < 20){ warn.hidden = false; warn.textContent = "Em geral, os bancos financiam até 80% do imóvel, então a entrada costuma ser de pelo menos 20%. No Minha Casa Minha Vida as regras podem ser outras: fale com a gente."; }
+    } else {
+      S("s2-k").textContent = "Você pode buscar imóveis de até";
+      S("s2-big").textContent = brl(c.V);
+      S("s2-sub").textContent = "Com parcela inicial de até " + brl2(c.r.first) + " (30% da renda)";
+      if (c.lim){ warn.hidden = false; warn.textContent = "O valor foi limitado pela entrada: com " + brl(c.E) + ", o imóvel costuma ficar em até " + brl(c.E / .2) + ". Uma entrada maior ou o Minha Casa Minha Vida podem ampliar esse valor."; }
+      if (!c.E){ warn.hidden = false; warn.textContent = "Informe quanto você tem para a entrada, incluindo FGTS, para estimar o valor do imóvel."; }
+    }
+    // casinha que enche com a entrada
+    const fillH = 325 * Math.min(ep, 100) / 100; S("s2-fill").setAttribute("y", 325 - fillH); S("s2-fill").setAttribute("height", fillH);
+    S("s2-ep").textContent = ep + "%"; S("s2-fp").textContent = (100 - ep) + "%";
+    // termômetro da renda
+    const meter = S("s2-meter"), share = c.renda ? c.r.first / c.renda * 100 : 0;
+    meter.classList.toggle("off", !c.renda);
+    S("s2-meter-v").textContent = c.renda ? Math.round(share) + "%" : "–";
+    S("s2-mk").style.left = Math.min(share / 50 * 100, 100) + "%";
+    S("s2-meter-t").textContent = !c.renda ? "Informe a renda para ver quanto a parcela pesa no mês."
+      : share <= 30 ? "Dentro do limite que os bancos costumam aceitar (até cerca de 30% da renda)."
+      : share <= 35 ? "No limite: alguns bancos podem pedir mais entrada ou um prazo maior."
+      : "Acima do que os bancos costumam aceitar. Tente mais entrada ou um prazo maior.";
+    meter.dataset.z = !c.renda ? "" : share <= 30 ? "ok" : share <= 35 ? "mid" : "hi";
+    // gráfico SAC x Price
+    const a = curve(c.P, n, i, "SAC"), b = curve(c.P, n, i, "PRICE"), mx = Math.max(...a, ...b, 1);
+    const path = arr => arr.map((v, k) => (k ? "L" : "M") + (k / 24 * 300).toFixed(1) + " " + (86 - v / mx * 78).toFixed(1)).join(" ");
+    S("s2-l-sac").setAttribute("d", path(a)); S("s2-l-pr").setAttribute("d", path(b));
+    S("s2-svg").dataset.sel = sv; S("s2-chart-end").textContent = "Fim · " + pz() + " anos";
+    S("s2-kv").innerHTML = m === "imovel"
+      ? `<div>Valor financiado<b>${brl(c.P)}</b></div><div>Total pago ao banco<b>${brl(c.r.total)}</b></div><div>Renda sugerida<b>${brl(c.r.first / .3)}</b></div>`
+      : `<div>Valor financiado<b>${brl(c.P)}</b></div><div>Entrada<b>${brl(c.E)}</b></div><div>Total pago ao banco<b>${brl(c.r.total)}</b></div>`;
+    last = {m, V:c.V, E:c.E, renda:c.renda, first:c.r.first, n, sv, ia};
+    upd();
+  }
+  const msg = () => { const L = last;
+    const base = L.m === "imovel" ? `Valor do imóvel: ${brl(L.V)}\nEntrada (com FGTS): ${brl(L.E)}` + (L.renda ? `\nRenda familiar: ${brl(L.renda)}` : "")
+      : `Renda familiar: ${brl(L.renda)}\nEntrada (com FGTS): ${brl(L.E)}\nImóvel estimado: até ${brl(L.V)}`;
+    return `Olá! Sou ${S("s2-nome").value.trim()} e fiz uma simulação no site da Classe A Prime.\n\n${base}\nPrazo: ${L.n / 12} anos · ${L.sv === "SAC" ? "SAC" : "Price"}\nJuros de exemplo: ${(L.ia * 100).toLocaleString("pt-BR")}% ao ano\nPrimeira parcela estimada: ${brl2(L.first)}\nQuando pretendo comprar: ${S("s2-quando").value}\n\nQuero receber uma simulação real.`; };
+  const upd = () => S("s2-send").href = waLink(msg());
+  ["s2-nome","s2-quando"].forEach(id => S(id).addEventListener("input", upd));
+  S("s2-go").addEventListener("click", () => { const f = S("f-sim2"); f.hidden = !f.hidden; S("s2-go").setAttribute("aria-expanded", !f.hidden); if (!f.hidden) S("s2-nome").focus(); });
+  guard(S("s2-send"), "#s2-err", () => [
+    {ok: S("s2-nome").value.trim().length > 1, msg:"Informe o seu nome.", el:S("s2-nome")},
+    {ok: S("s2-aceite").checked, msg:"Para continuar, aceite a Política de Privacidade e os Termos de Uso.", el:S("s2-aceite")}
+  ]);
+  S("f-sim2").addEventListener("submit", e => e.preventDefault());
+  if (pre.get("valor")){ const V = num(S("s2-valor")); S("s2-valor-r").value = V; S("s2-ent-r").value = V ? Math.round(num(S("s2-ent")) / V * 100) : 20; }
+  calc();
+}
+
 /* Simulador rápido do início */
 if ($("#mini")){
   const mini = () => {
