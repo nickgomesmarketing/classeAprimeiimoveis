@@ -31,7 +31,7 @@ Feito por Nick Gomes.
 ## Contatos usados no site
 
 - WhatsApp que recebe os formulários e a assistente: (19) 99224-4516 (`WA` no topo de `assets/site.js`).
-- E-mail: classeaprime.imiveis@gmail.com (confirmar a grafia).
+- E-mail: classeaprime.imoveis@gmail.com.
 
 ## Pendências antes de publicar
 
@@ -39,7 +39,7 @@ Feito por Nick Gomes.
 - Imóveis reais da carteira (hoje são 6 exemplos, na lista `IMOVEIS` de `assets/site.js`).
 - Nomes e CRECI da equipe.
 - Trocar os 3 **depoimentos ilustrativos** (início e página de depoimentos, lista `DEPO` em `src/build.py`) por depoimentos reais de clientes, com autorização. Os atuais são fictícios e não podem ir ao ar.
-- Confirmar o e-mail, a grafia Cemara/Semara e se as comissões dos corretores podem ficar públicas.
+- Confirmar a grafia Cemara/Semara e se as comissões dos corretores podem ficar públicas.
 
 ## Publicação
 
