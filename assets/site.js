@@ -344,8 +344,21 @@ const IMOVEIS = [
 const cards = $("#cards");
 if (cards){
   const limit = +cards.dataset.limit || IMOVEIS.length;
-  const card = p => `<article class="card"><div class="ph has-img"><img src="assets/img/ilus/imovel-${p.img}.jpg" alt="${p.nome}" loading="lazy" width="900" height="675"><span class="tag">Exemplo</span><span class="ilus">Imagem ilustrativa</span></div><div class="b"><span class="loc">${p.tipo} · ${p.cid}</span><h3>${p.nome}</h3><div class="specs">${p.specs.map(s => `<span>${s}</span>`).join("")}</div><div class="act"><span class="price">${brl(p.preco)}</span><a href="${waLink(`Olá! Tenho interesse no imóvel "${p.nome}" (${p.tipo} em ${p.cid}), anunciado por ${brl(p.preco)} no site da Classe A Prime.`)}" target="_blank" rel="noopener">Tenho interesse<svg class="ico"><use href="#arrow"/></svg></a></div></div></article>`;
-  const render = f => cards.innerHTML = IMOVEIS.filter(p => f === "todos" || p.t === f).slice(0, limit).map(card).join("");
+  const feat = cards.dataset.featured === "1";
+  const IC = {
+    dorm:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18V8M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11" r="1.6"/></svg>',
+    vaga:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 16l1.5-5A2 2 0 0 1 8.4 9.6h7.2a2 2 0 0 1 1.9 1.4L19 16"/><rect x="3" y="16" width="18" height="3" rx="1"/><circle cx="7.5" cy="19.5" r="1"/><circle cx="16.5" cy="19.5" r="1"/></svg>',
+    area:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h6M4 4v6M20 20h-6M20 20v-6M4 4l6 6M20 20l-6-6"/></svg>',
+    ok:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'
+  };
+  const ico = t => /dorm/.test(t) ? IC.dorm : /vaga/.test(t) ? IC.vaga : /m²/.test(t) ? IC.area : IC.ok;
+  const sim = p => `simulador.html?valor=${p.preco}&entrada=${Math.round(p.preco * .2)}`;
+  const card = (p, big) => `<article class="card${big ? " card-feat" : ""}"><div class="ph has-img"><img src="assets/img/ilus/imovel-${p.img}.jpg" alt="${p.nome}" loading="lazy" width="900" height="675"><span class="tag">${big ? "Destaque · Exemplo" : "Exemplo"}</span><span class="ilus">Imagem ilustrativa</span><span class="card-city">${p.cid}</span></div><div class="b"><span class="loc">${p.tipo}</span><h3>${p.nome}</h3><div class="specs">${p.specs.map(s => `<span>${ico(s)}${s}</span>`).join("")}</div><div class="act"><div class="pr"><small>Valor de venda</small><span class="price">${brl(p.preco)}</span></div><div class="card-cta"><a class="btn btn-p" href="${waLink(`Olá! Tenho interesse no imóvel "${p.nome}" (${p.tipo} em ${p.cid}), anunciado por ${brl(p.preco)} no site da Classe A Prime.`)}" target="_blank" rel="noopener">Tenho interesse<svg class="ico"><use href="#arrow"/></svg></a><a class="card-sim" href="${sim(p)}">Simular parcela</a></div></div></div></article>`;
+  $$("[data-n]").forEach(el => { const f = el.dataset.n; el.textContent = IMOVEIS.filter(p => f === "todos" || p.t === f).length; });
+  const render = f => { const list = IMOVEIS.filter(p => f === "todos" || p.t === f).slice(0, limit); let html = list.map((p, k) => card(p, feat && f === "todos" && k === 0)).join("");
+    const rest = list.length - (feat && f === "todos" ? 1 : 0);
+    if (feat && rest % 3 !== 0) html += `<a class="card card-sell" href="vender.html"><span class="cs-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.4"/></svg></span><b>Quer vender o seu imóvel?</b><span>Avaliamos com base no mercado da região e anunciamos nos principais portais.</span><span class="cs-l">Solicitar avaliação<svg class="ico"><use href="#arrow"/></svg></span></a>`;
+    cards.innerHTML = html; };
   $$(".filters button").forEach(b => b.addEventListener("click", () => { $$(".filters button").forEach(x => x.setAttribute("aria-pressed", x === b)); render(b.dataset.f); }));
   render("todos");
 }

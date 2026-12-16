@@ -53,32 +53,32 @@
   </div>
 </header>
 <main>
-
-
-<section class="band props" aria-label="Imóveis">
-  <div class="wrap">
-    <div class="top-row rv">
-      <div class="head">
-        <span class="eyebrow">Imóveis à venda</span>
-        <h1 id="h-props">Imóveis selecionados em Nova Odessa e região.</h1>
-        <p class="lead">Casas, apartamentos e terrenos, do Minha Casa Minha Vida ao alto padrão. Filtre por tipo e fale com a equipe.</p>
-      </div>
-      <div class="filters" role="group" aria-label="Filtrar imóveis">
-        <button type="button" aria-pressed="true" data-f="todos">Todos</button>
-        <button type="button" aria-pressed="false" data-f="casa">Casas</button>
-        <button type="button" aria-pressed="false" data-f="apto">Apartamentos</button>
-        <button type="button" aria-pressed="false" data-f="terreno">Terrenos</button>
-      </div>
-    </div>
-    <div class="cards" id="cards"></div>
-    <p class="sample">Imóveis de exemplo para a prévia do layout. Os imóveis reais da carteira entram aqui.</p>
+<section class="band cta2 im-hero" aria-labelledby="h-props">
+  <svg class="casa-draw cta2-casa" viewBox="0 0 225 325" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="square"><path pathLength="1" d="M5 317V112L110 8L217 112V317H52"/><path pathLength="1" d="M52 317V20L159 127V217"/><path pathLength="1" d="M88 317V243H132L134 317"/></g></svg>
+  <div class="wrap im-head rv">
+    <h1 id="h-props">Imóveis selecionados em Nova Odessa e região.</h1>
+    <p class="lead">Casas, apartamentos e terrenos, do Minha Casa Minha Vida ao alto padrão. Novos, usados e lançamentos.</p>
   </div>
 </section>
 
-<section class="cta cta-s" aria-label="Fale com a equipe">
-  <div class="wrap rv">
-    <div><h2>Não encontrou o que procura?</h2><p>Conte o que você precisa e a equipe busca na carteira e nos lançamentos da região.</p></div>
-    <div class="ctas"><a class="btn btn-l" data-wa="Olá! Vim pelo site e não encontrei o imóvel que procuro. Posso contar o que preciso?" href="#" target="_blank" rel="noopener"><svg class="ico"><use href="#wa"/></svg>Chamar no WhatsApp</a><button class="btn btn-ow" type="button" data-open-bot>Falar com a Prime</button></div>
+<section class="im-list" aria-label="Imóveis à venda">
+  <div class="wrap">
+    <div class="im-box">
+      <div class="im-bar rv">
+        <div class="filters" role="group" aria-label="Filtrar imóveis">
+          <button type="button" aria-pressed="true" data-f="todos">Todos <i data-n="todos"></i></button>
+          <button type="button" aria-pressed="false" data-f="casa">Casas <i data-n="casa"></i></button>
+          <button type="button" aria-pressed="false" data-f="apto">Apartamentos <i data-n="apto"></i></button>
+          <button type="button" aria-pressed="false" data-f="terreno">Terrenos <i data-n="terreno"></i></button>
+        </div>
+        <span class="im-hint">Imóveis de exemplo para a prévia. A carteira real entra aqui.</span>
+      </div>
+      <div class="cards im-cards" id="cards" data-featured="1"></div>
+    </div>
+    <div class="kr-end rv">
+      <div><b>Não encontrou o que procura?</b><span>Conte o que você precisa e a equipe busca na carteira e nos lançamentos da região.</span></div>
+      <div class="kr-end-a"><a class="btn btn-l btn-big" data-wa="Olá! Vim pelo site e não encontrei o imóvel que procuro. Posso contar o que preciso?" href="#" target="_blank" rel="noopener"><svg class="ico"><use href="#wa"/></svg>Contar o que procuro</a><a class="btn btn-ow" href="simulador.html">Simular financiamento</a></div>
+    </div>
   </div>
 </section>
 </main>
