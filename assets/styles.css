@@ -1137,3 +1137,12 @@ h1{font-size:clamp(28px,3.4vw,40px);line-height:1.15}
 .card-sell>span:not(.cs-i):not(.cs-l){font-size:14.5px;color:#EBD3DE}
 .card-sell .cs-l{display:inline-flex;align-items:center;gap:8px;font-weight:600;margin-top:6px}
 .card-sell:hover .cs-l svg{transform:translateX(5px)}.card-sell .cs-l svg{transition:transform .3s}
+/* Equipe: topo bordô, foto à esquerda e título à direita */
+.eq-intro.cta2{background:radial-gradient(120% 120% at 100% 0%,var(--vinho-3),var(--vinho) 50%,#4B0C2A)}
+.pg-equipe main>.band.eq-intro{padding-block:clamp(44px,4.6vw,64px) clamp(110px,10vw,140px)}
+.eq-intro .eq-g{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
+.eq-intro .eq-photo{justify-self:start;box-shadow:0 30px 60px -20px rgba(0,0,0,.45)}
+.eq-intro h1{color:#fff}
+.eq-intro .lead{color:#F3E3EA}
+.pg-equipe .eq-team{margin-top:clamp(-96px,-7vw,-64px)}
+@media (max-width:900px){.eq-intro .eq-g{grid-template-columns:minmax(0,1fr)}.eq-intro .eq-txt{order:-1}}
