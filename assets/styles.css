@@ -1414,3 +1414,6 @@ h1{font-size:clamp(28px,3.4vw,40px);line-height:1.15}
 }
 .vd-steps li:not(:last-child)::after{left:22px;width:2px}
 @media (max-width:760px){.qs-tl li:not(:last-child)::after{height:calc(100% + 16px)}}
+/* Sem travessão antes dos rótulos em nenhuma página */
+.eyebrow::before{content:none!important;display:none!important}
+.eyebrow{gap:0}

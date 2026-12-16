@@ -240,7 +240,7 @@ if ($("#sim2")){
     // termômetro da renda
     const meter = S("s2-meter"), share = c.renda ? c.r.first / c.renda * 100 : 0;
     meter.classList.toggle("off", !c.renda);
-    S("s2-meter-v").textContent = c.renda ? Math.round(share) + "%" : "–";
+    S("s2-meter-v").textContent = c.renda ? Math.round(share) + "%" : "";
     S("s2-mk").style.left = Math.min(share / 50 * 100, 100) + "%";
     S("s2-meter-t").textContent = !c.renda ? "Informe a renda para ver quanto a parcela pesa no mês."
       : share <= 30 ? "Dentro do limite que os bancos costumam aceitar (até cerca de 30% da renda)."
