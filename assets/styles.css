@@ -1418,17 +1418,3 @@ h1{font-size:clamp(28px,3.4vw,40px);line-height:1.15}
 .eyebrow::before{content:none!important;display:none!important}
 .eyebrow{gap:0}
 .pg-index .about-p + .sell4{padding-top:0}
-/* Início: texto do topo distribuído na altura da casinha + foto */
-@media (min-width:861px){
-  .hero .wrap{align-items:stretch}
-  .hero .wrap>div:first-child{
-    --artH:calc(min(540px,41vw) * 1.3);
-    padding-top:calc(var(--artH) * .1);
-    padding-bottom:calc(var(--artH) * .035);
-    display:flex;flex-direction:column;justify-content:space-between;
-    min-height:var(--artH)
-  }
-  .hero .wrap>div:first-child .eyebrow,.hero .wrap>div:first-child h1,.hero .wrap>div:first-child .lead,.hero .wrap>div:first-child .ctas{margin:0}
-  .hero .wrap>div:first-child .lead{font-size:clamp(16px,1.35vw,19px);line-height:1.6;max-width:44ch}
-  .hero .art3{align-self:center}
-}
