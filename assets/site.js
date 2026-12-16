@@ -237,7 +237,7 @@ const FAQ = [
   ["Quero vender meu imóvel. Como funciona?","Avaliamos o imóvel, apresentamos uma estratégia de venda, cuidamos da apresentação, da divulgação e do atendimento aos interessados, e acompanhamos você até a assinatura. Comissão e condições são apresentadas com transparência no início."],
   ["Vocês garantem a venda em um prazo?","Não. Ninguém pode garantir prazo de venda, valorização ou aprovação de financiamento, e a gente não promete o que não pode cumprir. O que garantimos é processo, apresentação, divulgação e atendimento."],
   ["Preciso pagar alguma coisa para ser atendido?","Não. A primeira conversa e a assessoria inicial são sem custo e sem compromisso. Você só decide depois de entender tudo."],
-  ["Como começo?","Chame no WhatsApp (19) 99224-4516 ou fale com o Prime, nosso assistente virtual, aqui no site. Conte o que você procura e a nossa equipe agenda o primeiro atendimento."],
+  ["Como começo?","Chame no WhatsApp (19) 99224-4516 ou fale com a Prime, nossa assistente virtual, aqui no site. Conte o que você procura e a nossa equipe agenda o primeiro atendimento."],
   ["Por que escolher a Classe A Prime?","Porque aqui você não é pressionado, é orientado. A equipe é formada pela Charlene, fundadora nascida e conhecida em Nova Odessa, com 15 anos de mercado e passagem por construtoras da região."]
 ];
 $$("[data-faq]").forEach(box => {
@@ -295,7 +295,7 @@ $("#bot-f").addEventListener("submit", e => {
 });
 function startBot(){
   body.innerHTML = ""; answers = {};
-  say("Olá! Eu sou o Prime, assistente virtual da Classe A Prime Imóveis.", () =>
+  say("Olá! Eu sou a Prime, assistente virtual da Classe A Prime Imóveis.", () =>
     say("Em poucas perguntas eu entendo o que você procura e já deixo a conversa pronta para a nossa equipe. Como posso ajudar?", () =>
       options(Object.entries(FLOWS).map(([k, f]) => ({label:f.label, value:k})), k => { answers.Assunto0 = FLOWS[k].label; flow = FLOWS[k].steps; stepIdx = 0; nextStep(); })));
 }
@@ -310,7 +310,7 @@ function nextStep(){
   } else say("Perfeito. Como você se chama?", () => askText("Digite seu nome", nome => { answers.nome = nome; consent(); }));
 }
 function consent(){
-  say(`Obrigado, ${answers.nome.split(" ")[0]}! Para enviar sua conversa à equipe, preciso que você aceite a nossa política.`, () => {
+  say(`Obrigada, ${answers.nome.split(" ")[0]}! Para enviar sua conversa à equipe, preciso que você aceite a nossa política.`, () => {
     const w = document.createElement("label"); w.className = "terms";
     w.innerHTML = `<input type="checkbox" id="bot-aceite"><span>Li e aceito a <button type="button" data-terms>Política de Privacidade e os Termos de Uso</button>.</span>`;
     body.appendChild(w); scrollB();
@@ -319,7 +319,7 @@ function consent(){
 }
 function finish(){
   const lines = Object.entries(answers).filter(([k]) => k !== "nome" && k !== "Assunto0").map(([k, v]) => `${k}: ${v}`);
-  const msg = `Olá! Sou ${answers.nome} e falei com o Prime, assistente do site da Classe A Prime.\n\n${answers.Assunto0}.\n${lines.join("\n")}\n\nPodem me atender?`;
+  const msg = `Olá! Sou ${answers.nome} e falei com a Prime, assistente do site da Classe A Prime.\n\n${answers.Assunto0}.\n${lines.join("\n")}\n\nPodem me atender?`;
   say("Pronto! Toque no botão abaixo para abrir o WhatsApp com a sua mensagem já escrita. O contato só é concluído quando você enviar por lá.", () => {
     const w = document.createElement("div"); w.className = "opts";
     w.innerHTML = `<a class="go" href="${waLink(msg)}" target="_blank" rel="noopener"><svg class="ico"><use href="#wa"/></svg>Abrir WhatsApp</a><button type="button" class="restart">Começar de novo</button>`;
