@@ -373,6 +373,21 @@ if ($("[data-pf]")){
   }));
 }
 
+/* Carrossel de lançamentos */
+$$("[data-car]").forEach(track => {
+  const box = track.closest(".lanc"), prev = box.querySelector(".lc-prev"), next = box.querySelector(".lc-next");
+  const step = () => { const c = track.querySelector(".lc"); return c ? c.getBoundingClientRect().width + 18 : 300; };
+  const go = d => { const max = track.scrollWidth - track.clientWidth - 2;
+    if (d > 0 && track.scrollLeft >= max) track.scrollTo({left:0, behavior:"smooth"});
+    else if (d < 0 && track.scrollLeft <= 2) track.scrollTo({left:max, behavior:"smooth"});
+    else track.scrollBy({left:d * step(), behavior:"smooth"}); };
+  prev.addEventListener("click", () => go(-1)); next.addEventListener("click", () => go(1));
+  let timer = null; const play = () => { if (reduce) return; stop(); timer = setInterval(() => go(1), 4500); }, stop = () => clearInterval(timer);
+  ["mouseenter","touchstart","focusin"].forEach(ev => box.addEventListener(ev, stop, {passive:true}));
+  ["mouseleave"].forEach(ev => box.addEventListener(ev, play));
+  play();
+});
+
 /* Perguntas frequentes */
 const FAQ = [
   ["O que é assessoria imobiliária?","É um atendimento completo, antes, durante e depois do negócio. A gente não só mostra o imóvel: orienta, compara, explica documentos, financiamento e riscos, para você decidir com informação certa e segurança."],

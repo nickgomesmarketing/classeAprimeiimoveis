@@ -37,6 +37,7 @@ Feito por Nick Gomes.
 
 - Trocar **todas** as imagens de `assets/img/ilus/` por fotos reais antes de publicar no domínio final. As fotos da equipe e das entregas de chaves são de pessoas de banco de imagem e não podem ir ao ar como se fossem da imobiliária. As fotos da Charlene já são reais.
 - Imóveis reais da carteira (hoje são 6 exemplos, na lista `IMOVEIS` de `assets/site.js`).
+- Lançamentos em destaque (carrossel do início): hoje são 6 exemplos (lista `LANC` em `src/build.py`, fotos `assets/img/ilus/lanc-*.jpg`). Trocar pelos lançamentos reais que a Charlene enviar, com construtora, cidade, tipologia e valor inicial.
 - Nomes e CRECI da equipe.
 - Trocar os 3 **depoimentos ilustrativos** (início e página de depoimentos, lista `DEPO` em `src/build.py`) por depoimentos reais de clientes, com autorização. Os atuais são fictícios e não podem ir ao ar.
 - Confirmar a grafia Cemara/Semara e se as comissões dos corretores podem ficar públicas.
