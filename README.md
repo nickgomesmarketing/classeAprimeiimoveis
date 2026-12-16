@@ -24,6 +24,7 @@ Feito por Nick Gomes.
 - `assets/site.js`: menu, animações, simulador, formulários, imóveis, perguntas frequentes e assistente virtual.
 - `assets/img/`: fotos da Charlene, favicon (`favicon.svg`, `favicon-32.png`, `apple-touch-icon.png`) e ícones 192/512. O `favicon.ico` também fica na raiz.
 - O logo do cabeçalho e do rodapé é vetorial (letras em contorno), definido no `<symbol id="logo">` de cada página.
+- `assets/img/ilus/`: **imagens ilustrativas** de bancos gratuitos (Pexels), só para a prévia: imóveis de exemplo, equipe, entregas de chaves e capas dos conteúdos. Cada uma aparece com o selo "Imagem ilustrativa".
 - Assistente virtual: se chama **Prime** e mostra um balão de boas-vindas uma vez por visita.
 - `assets/fonts/`: fontes hospedadas no próprio site (Plus Jakarta Sans e Playfair Display no texto; Yeseva One e Poppins só no logo).
 
@@ -34,7 +35,7 @@ Feito por Nick Gomes.
 
 ## Pendências antes de publicar
 
-- Fotos da Charlene, da equipe, dos imóveis e das entregas de chaves (hoje são espaços reservados).
+- Trocar **todas** as imagens de `assets/img/ilus/` por fotos reais antes de publicar no domínio final. As fotos da equipe e das entregas de chaves são de pessoas de banco de imagem e não podem ir ao ar como se fossem da imobiliária. As fotos da Charlene já são reais.
 - Imóveis reais da carteira (hoje são 6 exemplos, na lista `IMOVEIS` de `assets/site.js`).
 - Nomes e CRECI da equipe e depoimentos por escrito dos clientes.
 - Confirmar o e-mail, a grafia Cemara/Semara e se as comissões dos corretores podem ficar públicas.

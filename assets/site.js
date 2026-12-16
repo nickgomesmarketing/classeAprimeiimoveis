@@ -196,17 +196,17 @@ if ($("#f-sell")){
 
 /* Imóveis de exemplo */
 const IMOVEIS = [
-  {t:"casa", tipo:"Casa em condomínio", cid:"Nova Odessa", nome:"Casa térrea com área gourmet", specs:["3 dorm. (1 suíte)","2 vagas","150 m²"], preco:890000},
-  {t:"apto", tipo:"Apartamento", cid:"Americana", nome:"Apartamento perto do centro", specs:["2 dorm.","1 vaga","58 m²"], preco:310000},
-  {t:"terreno", tipo:"Terreno", cid:"Nova Odessa", nome:"Lote plano em loteamento novo", specs:["300 m²","Pronto para construir"], preco:220000},
-  {t:"casa", tipo:"Casa", cid:"Sumaré", nome:"Casa com quintal", specs:["2 dorm.","2 vagas","90 m²"], preco:395000},
-  {t:"apto", tipo:"Lançamento na planta", cid:"Santa Bárbara d'Oeste", nome:"Apartamento com lazer completo", specs:["2 dorm.","1 vaga","52 m²"], preco:285000},
-  {t:"casa", tipo:"Casa em condomínio", cid:"Americana", nome:"Sobrado com piscina", specs:["4 dorm. (2 suítes)","4 vagas","280 m²"], preco:1650000}
+  {t:"casa", tipo:"Casa em condomínio", cid:"Nova Odessa", nome:"Casa térrea com área gourmet", img:"casa-piscina", specs:["3 dorm. (1 suíte)","2 vagas","150 m²"], preco:890000},
+  {t:"apto", tipo:"Apartamento", cid:"Americana", nome:"Apartamento perto do centro", img:"apartamento", specs:["2 dorm.","1 vaga","58 m²"], preco:310000},
+  {t:"terreno", tipo:"Terreno", cid:"Nova Odessa", nome:"Lote plano em loteamento novo", img:"terreno", specs:["300 m²","Pronto para construir"], preco:220000},
+  {t:"casa", tipo:"Casa", cid:"Sumaré", nome:"Casa com quintal", img:"casa-quintal", specs:["2 dorm.","2 vagas","90 m²"], preco:395000},
+  {t:"apto", tipo:"Lançamento na planta", cid:"Santa Bárbara d'Oeste", nome:"Apartamento com lazer completo", img:"lancamento", specs:["2 dorm.","1 vaga","52 m²"], preco:285000},
+  {t:"casa", tipo:"Casa em condomínio", cid:"Americana", nome:"Sobrado com piscina", img:"sobrado-piscina", specs:["4 dorm. (2 suítes)","4 vagas","280 m²"], preco:1650000}
 ];
 const cards = $("#cards");
 if (cards){
   const limit = +cards.dataset.limit || IMOVEIS.length;
-  const card = p => `<article class="card"><div class="ph"><svg class="casa-bg" viewBox="0 0 225 325"><use href="#casa"/></svg><span class="tag">Exemplo</span><span class="ph-label">Foto do imóvel</span></div><div class="b"><span class="loc">${p.tipo} · ${p.cid}</span><h3>${p.nome}</h3><div class="specs">${p.specs.map(s => `<span>${s}</span>`).join("")}</div><div class="act"><span class="price">${brl(p.preco)}</span><a href="${waLink(`Olá! Tenho interesse no imóvel "${p.nome}" (${p.tipo} em ${p.cid}), anunciado por ${brl(p.preco)} no site da Classe A Prime.`)}" target="_blank" rel="noopener">Tenho interesse<svg class="ico"><use href="#arrow"/></svg></a></div></div></article>`;
+  const card = p => `<article class="card"><div class="ph has-img"><img src="assets/img/ilus/imovel-${p.img}.jpg" alt="${p.nome}" loading="lazy" width="900" height="675"><span class="tag">Exemplo</span><span class="ilus">Imagem ilustrativa</span></div><div class="b"><span class="loc">${p.tipo} · ${p.cid}</span><h3>${p.nome}</h3><div class="specs">${p.specs.map(s => `<span>${s}</span>`).join("")}</div><div class="act"><span class="price">${brl(p.preco)}</span><a href="${waLink(`Olá! Tenho interesse no imóvel "${p.nome}" (${p.tipo} em ${p.cid}), anunciado por ${brl(p.preco)} no site da Classe A Prime.`)}" target="_blank" rel="noopener">Tenho interesse<svg class="ico"><use href="#arrow"/></svg></a></div></div></article>`;
   const render = f => cards.innerHTML = IMOVEIS.filter(p => f === "todos" || p.t === f).slice(0, limit).map(card).join("");
   $$(".filters button").forEach(b => b.addEventListener("click", () => { $$(".filters button").forEach(x => x.setAttribute("aria-pressed", x === b)); render(b.dataset.f); }));
   render("todos");

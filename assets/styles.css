@@ -673,3 +673,17 @@ h1{font-size:clamp(28px,3.4vw,40px);line-height:1.15}
 /* Headline sempre em duas linhas: no layout empilhado, a letra acompanha a largura da tela */
 .tw-ghost,.tw-type{white-space:pre-line}
 @media (max-width:860px){.hero h1{max-width:none;font-size:min(46px,calc((100vw - 40px) / 13.8))}}
+
+/* Imagens ilustrativas da prévia */
+.ph.has-img,.cover.has-img{background:#EADAE2}
+.has-img>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.card:hover .has-img>img,.bcard:hover .has-img>img,.mem:hover .has-img>img,.gal .has-img:hover>img{transform:scale(1.05)}
+.card .tag{z-index:2}
+.ilus{position:absolute;right:10px;bottom:10px;z-index:2;font-size:10.5px;font-weight:600;letter-spacing:.04em;line-height:1;color:#fff;background:rgba(25,25,25,.58);padding:5px 9px;border-radius:999px;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);pointer-events:none}
+.bcard .cover.has-img .ilus{bottom:auto;top:12px;right:12px}
+.bcard .cover.has-img span:not(.ilus){z-index:2}
+.pimg{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;margin:0 0 6px;background:#EADAE2}
+.pimg>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.post:hover .pimg>img{transform:scale(1.05)}
+.post:has(.pimg){border-top:0;padding-top:0}
+.bcard .cover .ilus{position:absolute;top:12px;right:12px;bottom:auto;font-size:10.5px;font-weight:600;letter-spacing:.04em;text-transform:none;line-height:1;color:#fff;background:rgba(25,25,25,.58);padding:5px 9px}
