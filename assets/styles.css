@@ -659,3 +659,14 @@ h1{font-size:clamp(28px,3.4vw,40px);line-height:1.15}
 .bot-hi-x:hover{background:var(--rose)}
 .bot-open .bot-hi{display:none}
 @media (max-width:600px){.bot-hi{bottom:calc(max(18px,env(safe-area-inset-bottom,0px)) + 66px)}}
+/* Headline em duas linhas no computador e no tablet */
+@media (min-width:861px){
+  .hero .wrap{grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr)}
+  .hero h1{max-width:none;font-size:clamp(32px,3.35vw,50px)}
+  .tw-ghost,.tw-type{white-space:pre-line}
+  .art3{max-width:400px}
+}
+.steps3{overflow-x:clip}
+/* Foto do Quem somos: o zoom de entrada fica dentro da moldura (sem vazar a tela) */
+.about-photo{overflow:hidden;box-shadow:18px 18px 0 -1px var(--rose),18px 18px 0 0 var(--mauve)}
+.about-photo.frame::before{display:none}
