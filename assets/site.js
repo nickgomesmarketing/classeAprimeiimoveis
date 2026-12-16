@@ -48,7 +48,7 @@ if (tw && !reduce){
 if (hasIO && !reduce){
   const revObs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.remove("pre"); revObs.unobserve(e.target); } }), {rootMargin:"0px 0px -8% 0px"});
   const vh = innerHeight;
-  $$(".rv").forEach(el => {
+  $$(".rv, .rv-photo").forEach(el => {
     const sib = [...el.parentElement.children].filter(c => c.classList.contains("rv"));
     const i = sib.indexOf(el); if (i > 0) el.style.transitionDelay = Math.min(i * 90, 360) + "ms";
     if (el.getBoundingClientRect().top > vh * .92){ el.classList.add("pre"); revObs.observe(el); }
