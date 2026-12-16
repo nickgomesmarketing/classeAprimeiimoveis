@@ -1425,3 +1425,9 @@ h1{font-size:clamp(28px,3.4vw,40px);line-height:1.15}
   .hero .wrap{padding-top:clamp(18px,2vw,30px);padding-bottom:clamp(16px,2vw,28px);grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr)}
   .hero .wrap>div:first-child{padding-top:calc(var(--aw) * .28)}
 }
+/* Seleção ao passar o mouse sem atraso (o atraso fica só na entrada em sequência) */
+.kr-ol li:nth-child(n){transition-delay:var(--d,0s),var(--d,0s),0s,0s}
+.kr-ol li:nth-child(2){--d:.25s}.kr-ol li:nth-child(3){--d:.5s}.kr-ol li:nth-child(4){--d:.75s}.kr-ol li:nth-child(5){--d:1s}.kr-ol li:nth-child(6){--d:1.25s}
+.qs-fg li:nth-child(n){transition-delay:var(--d,0s),var(--d,0s),0s}
+.qs-fg li:nth-child(2){--d:.3s}.qs-fg li:nth-child(3){--d:.6s}.qs-fg li:nth-child(4){--d:.9s}
+.rv-seq.shown li,.rv-seq.shown li:nth-child(n){transition-delay:0s!important}
