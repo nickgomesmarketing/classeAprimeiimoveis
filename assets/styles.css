@@ -800,3 +800,11 @@ h1{font-size:clamp(28px,3.4vw,40px);line-height:1.15}
 .cta2-bot{background:none;border:0;padding:0;font:500 13.5px var(--body);color:var(--vinho);text-decoration:underline;cursor:pointer;justify-self:center}
 @media (max-width:900px){.cta2-g{grid-template-columns:minmax(0,1fr)}}
 .pg-contato .cta2 + .band .info{margin-top:0}
+/* Passos da avaliação: aparecem um de cada vez */
+.rv-seq li{transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1)}
+.rv-seq li:nth-child(2){transition-delay:.5s}
+.rv-seq li:nth-child(3){transition-delay:1s}
+.rv-seq li:nth-child(4){transition-delay:1.5s}
+.rv-seq.pre li{opacity:0;transform:translateY(28px)}
+.s4-steps::before{content:"";position:absolute;left:0;top:-1px;width:100%;height:1px;background:#E7B9CE;transform-origin:left;transition:transform 2s cubic-bezier(.6,0,.2,1)}
+.s4-steps.pre::before{transform:scaleX(0)}
