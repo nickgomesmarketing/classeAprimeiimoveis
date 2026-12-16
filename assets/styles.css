@@ -960,3 +960,8 @@ h1{font-size:clamp(28px,3.4vw,40px);line-height:1.15}
 .pg-equipe .eq-team{margin-top:0}
 .eq-team-box{box-shadow:0 24px 50px -30px rgba(25,25,25,.2)}
 @media (max-width:900px){.eq-intro .eq-g{grid-template-columns:minmax(0,1fr)}.eq-photo{justify-self:start;width:min(340px,100%)}}
+/* Título da equipe em duas linhas */
+.eq-intro h1{max-width:none}
+.eq-intro h1 .nw{display:block;white-space:nowrap}
+@media (min-width:901px){.eq-intro h1{font-size:min(50px,calc((min(100vw,1200px) - 110px) * .6 / 15.2))}}
+@media (max-width:900px){.eq-intro h1{font-size:min(46px,calc((100vw - 40px) / 15.2))}}
