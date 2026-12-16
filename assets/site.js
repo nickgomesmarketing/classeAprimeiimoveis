@@ -209,6 +209,21 @@ if ($("#f-lead")){
   $("#f-lead").addEventListener("submit", e => e.preventDefault());
 }
 
+/* Formulário do corretor parceiro */
+if ($("#f-corr")){
+  $("#k-cidade").innerHTML = CIDADES.map(c => `<option>${c}</option>`).join("");
+  const kMsg = () => `Olá, Charlene! Sou ${$("#k-nome").value.trim()} e vim pelo site da Classe A Prime.\n\nQuero ser corretor(a) parceiro(a).\n${$("input[name=kexp]:checked").value}.\nCidade: ${$("#k-cidade").value}\n\nPodemos conversar?`;
+  const updK = () => $("#k-send").href = waLink(kMsg());
+  ["#k-nome","#k-cidade"].forEach(s => $(s).addEventListener("input", updK));
+  $$("input[name=kexp]").forEach(r => r.addEventListener("change", updK));
+  updK();
+  guard($("#k-send"), "#k-err", () => [
+    {ok: $("#k-nome").value.trim().length > 1, msg:"Informe o seu nome.", el:$("#k-nome")},
+    {ok: $("#k-aceite").checked, msg:"Para continuar, aceite a Política de Privacidade e os Termos de Uso.", el:$("#k-aceite")}
+  ]);
+  $("#f-corr").addEventListener("submit", e => e.preventDefault());
+}
+
 /* Imóveis de exemplo */
 const IMOVEIS = [
   {t:"casa", tipo:"Casa em condomínio", cid:"Nova Odessa", nome:"Casa térrea com área gourmet", img:"casa-piscina", specs:["3 dorm. (1 suíte)","2 vagas","150 m²"], preco:890000},
