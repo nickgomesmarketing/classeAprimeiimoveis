@@ -1393,3 +1393,11 @@ h1{font-size:clamp(28px,3.4vw,40px);line-height:1.15}
 .qs-hero .lead{font-size:clamp(17px,1.5vw,20px);line-height:1.55;max-width:46ch}
 .qs-txt>p:not(.lead){margin-top:16px;max-width:52ch}
 .qs-vals{margin-top:30px}
+/* Linha do tempo: bolinhas centralizadas na linha (celular e computador) */
+.qs-tl li::before{box-sizing:border-box;width:20px;height:20px}
+.qs-tl::before{height:2px;top:15px}
+@media (max-width:760px){
+  .qs-tl::before{left:9px;width:2px;top:6px;bottom:6px;height:auto}
+  .qs-tl li{padding:0 0 0 38px}
+  .qs-tl li::before{left:0;top:3px}
+}
