@@ -17,7 +17,7 @@
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="stylesheet" href="assets/styles.css">
 </head>
-<body>
+<body class="pg-contato">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
     <symbol id="logo" viewBox="0 0 816 460">
@@ -55,12 +55,39 @@
 <main>
 
 
-<section class="band" aria-labelledby="h-contato" style="padding-bottom:0">
-  <div class="wrap"><div class="head rv">
-    <span class="eyebrow">Contato</span>
-    <h1 id="h-contato">Vamos conversar sobre o seu próximo passo?</h1>
-    <p class="lead">A primeira conversa e a assessoria inicial são sem custo e sem compromisso. Atendimento externo e online em Nova Odessa e região.</p>
-  </div></div>
+<section class="band cta2" id="contato" aria-labelledby="h-cta">
+  <svg class="casa-draw cta2-casa" viewBox="0 0 225 325" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="square"><path pathLength="1" d="M5 317V112L110 8L217 112V317H52"/><path pathLength="1" d="M52 317V20L159 127V217"/><path pathLength="1" d="M88 317V243H132L134 317"/></g></svg>
+  <div class="wrap cta2-g">
+    <div class="cta2-txt rv">
+      <h1 id="h-cta">Vamos conversar sobre o seu próximo passo?</h1>
+      <p class="lead">A primeira conversa e a assessoria inicial são sem custo e sem compromisso. Você só decide depois de entender tudo.</p>
+      <ul class="cta2-list">
+        <li>Primeira conversa sem custo e sem compromisso</li>
+        <li>Atendimento externo e online</li>
+        <li>Nova Odessa, Americana, Santa Bárbara d'Oeste, Sumaré e região</li>
+      </ul>
+      <a class="cta2-wa" data-wa="Olá! Vim pelo site da Classe A Prime e gostaria de um atendimento." href="#" target="_blank" rel="noopener"><span class="cta2-wa-i"><svg class="ico"><use href="#wa"/></svg></span><span><small>Prefere chamar direto?</small><b>(19) 99224-4516</b></span></a>
+    </div>
+    <form class="cta2-form rv" id="f-lead" novalidate>
+      <h3>Receba um atendimento</h3>
+      <p>Preencha em 30 segundos e a equipe continua a conversa com você pelo WhatsApp.</p>
+      <div class="fld"><label for="c-nome">Seu nome</label><input class="inp" id="c-nome" autocomplete="name" placeholder="Como podemos te chamar?"></div>
+      <div class="fld"><span class="lb" id="lb-cobj">Como podemos ajudar?</span>
+        <div class="opts" role="radiogroup" aria-labelledby="lb-cobj">
+          <label><input type="radio" name="cobj" value="Quero comprar um imóvel" checked><span>Comprar</span></label>
+          <label><input type="radio" name="cobj" value="Quero vender ou avaliar o meu imóvel"><span>Vender ou avaliar</span></label>
+          <label><input type="radio" name="cobj" value="Quero investir em imóveis"><span>Investir</span></label>
+          <label><input type="radio" name="cobj" value="Quero simular um financiamento"><span>Financiar</span></label>
+        </div></div>
+      <div class="fld"><label for="c-cidade">Cidade</label><select class="inp" id="c-cidade"></select></div>
+      <label class="terms"><input type="checkbox" id="c-aceite"><span>Li e aceito a <button type="button" data-terms>Política de Privacidade e os Termos de Uso</button>.</span></label>
+      <div class="err" id="c-err" role="alert"></div>
+      <a class="btn btn-p btn-big" id="c-send" href="#" target="_blank" rel="noopener"><svg class="ico"><use href="#wa"/></svg>Quero ser atendido</a>
+      <button class="cta2-bot" type="button" data-open-bot>ou converse agora com o Prime, nosso assistente virtual</button>
+    </form>
+  </div>
+</section>
+<section class="band" style="padding-block:clamp(40px,5vw,64px)">
   <div class="wrap"><div class="info flat rv">
   <div><b>WhatsApp</b><span class="v">(19) 99224-4516</span><button type="button" data-copy="(19) 99224-4516">Copiar número</button></div>
   <div><b>E-mail</b><span class="v">classeaprime.imiveis@gmail.com</span><button type="button" data-copy="classeaprime.imiveis@gmail.com">Copiar e-mail</button></div>
@@ -68,13 +95,6 @@
 </div></div>
 
 </main>
-  <div class="wrap" style="margin-top:28px">
-    <div class="rv" style="display:flex;gap:12px;flex-wrap:wrap">
-      <a class="btn btn-wa" data-wa="Olá! Vim pelo site da Classe A Prime e gostaria de um atendimento." href="#" target="_blank" rel="noopener"><svg class="ico"><use href="#wa"/></svg>Chamar no WhatsApp</a>
-      <button class="btn btn-o" type="button" data-open-bot>Falar com o Prime</button>
-    </div>
-    <div class="cities rv" aria-label="Cidades atendidas"><span>Nova Odessa</span><span>Americana</span><span>Santa Bárbara d'Oeste</span><span>Sumaré</span><span>Monte Mor</span><span>Paulínia</span><span>Hortolândia</span></div>
-  </div>
 </section>
 
 <section class="band faq" id="duvidas" aria-labelledby="h-faq">

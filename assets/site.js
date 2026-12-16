@@ -194,6 +194,21 @@ if ($("#f-sell")){
   $("#f-sell").addEventListener("submit", e => e.preventDefault());
 }
 
+/* Formulário de contato (início e contato) */
+if ($("#f-lead")){
+  $("#c-cidade").innerHTML = CIDADES.map(c => `<option>${c}</option>`).join("");
+  const leadMsg = () => `Olá! Sou ${$("#c-nome").value.trim()} e vim pelo site da Classe A Prime.\n\n${$("input[name=cobj]:checked").value}.\nCidade: ${$("#c-cidade").value}\n\nPodem me ajudar?`;
+  const updLead = () => $("#c-send").href = waLink(leadMsg());
+  ["#c-nome","#c-cidade"].forEach(s => $(s).addEventListener("input", updLead));
+  $$("input[name=cobj]").forEach(r => r.addEventListener("change", updLead));
+  updLead();
+  guard($("#c-send"), "#c-err", () => [
+    {ok: $("#c-nome").value.trim().length > 1, msg:"Informe o seu nome.", el:$("#c-nome")},
+    {ok: $("#c-aceite").checked, msg:"Para continuar, aceite a Política de Privacidade e os Termos de Uso.", el:$("#c-aceite")}
+  ]);
+  $("#f-lead").addEventListener("submit", e => e.preventDefault());
+}
+
 /* Imóveis de exemplo */
 const IMOVEIS = [
   {t:"casa", tipo:"Casa em condomínio", cid:"Nova Odessa", nome:"Casa térrea com área gourmet", img:"casa-piscina", specs:["3 dorm. (1 suíte)","2 vagas","150 m²"], preco:890000},
