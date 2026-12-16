@@ -809,3 +809,12 @@ h1{font-size:clamp(28px,3.4vw,40px);line-height:1.15}
 .s4-steps::before{content:"";position:absolute;left:0;top:-1px;width:100%;height:1px;background:#E7B9CE;transform-origin:left;transition:transform 2s cubic-bezier(.6,0,.2,1)}
 .s4-steps.pre::before{transform:scaleX(0)}
 
+
+/* Foto da Charlene maior no topo */
+@media (min-width:861px){
+  .hero .wrap{grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:32px}
+  .hero h1{font-size:clamp(30px,3.05vw,48px)}
+  .art3{max-width:none;width:min(540px,41vw);justify-self:end;margin-right:clamp(-60px,-3vw,0px)}
+}
+@media (max-width:860px){.art3{max-width:400px}}
+@media (min-width:861px){.hero .wrap{padding-top:clamp(28px,3vw,48px)}}
