@@ -238,11 +238,13 @@ const FAQ = [
   ["Vocês garantem a venda em um prazo?","Não. Ninguém pode garantir prazo de venda, valorização ou aprovação de financiamento, e a gente não promete o que não pode cumprir. O que garantimos é processo, apresentação, divulgação e atendimento."],
   ["Preciso pagar alguma coisa para ser atendido?","Não. A primeira conversa e a assessoria inicial são sem custo e sem compromisso. Você só decide depois de entender tudo."],
   ["Como começo?","Chame no WhatsApp (19) 99224-4516 ou fale com a Prime, nossa assistente virtual, aqui no site. Conte o que você procura e a nossa equipe agenda o primeiro atendimento."],
-  ["Por que escolher a Classe A Prime?","Porque aqui você não é pressionado, é orientado. A equipe é formada pela Charlene, fundadora nascida e conhecida em Nova Odessa, com 15 anos de mercado e passagem por construtoras da região."]
+  ["Por que escolher a Classe A Prime?","Porque aqui você não é pressionado, é orientado. A equipe é formada pela Charlene, fundadora nascida e conhecida em Nova Odessa, com 15 anos de mercado e passagem por construtoras da região."],
+  ["Como meus dados são usados?","O site não tem cadastro e não guarda o que você digita no formulário ou na conversa com a Prime. Essas informações só montam a mensagem que você envia pelo WhatsApp. A partir daí, seus dados são usados apenas para responder ao seu contato e dar andamento ao atendimento, conforme a Política de Privacidade."]
 ];
 $$("[data-faq]").forEach(box => {
   const ids = box.dataset.faq === "all" ? FAQ.map((_, k) => k) : box.dataset.faq.split(",").map(Number);
-  box.innerHTML = ids.map(k => `<details class="qa"><summary>${FAQ[k][0]}<i aria-hidden="true"></i></summary><div class="ans"><p>${FAQ[k][1]}</p></div></details>`).join("");
+  const op = box.dataset.faqOpen;
+  box.innerHTML = ids.map(k => `<details class="qa"${String(k) === op ? " open" : ""}><summary>${FAQ[k][0]}<i aria-hidden="true"></i></summary><div class="ans"><p>${FAQ[k][1]}</p></div></details>`).join("");
 });
 $$(".qa").forEach(d => {
   const s = d.querySelector("summary"), a = d.querySelector(".ans");
