@@ -363,6 +363,16 @@ if (cards){
   render("todos");
 }
 
+/* Filtro dos conteúdos */
+if ($("[data-pf]")){
+  const bs = $$("[data-pf] button");
+  bs.forEach(b => b.addEventListener("click", () => {
+    bs.forEach(x => x.setAttribute("aria-pressed", x === b));
+    const c = b.dataset.c;
+    $$("#pcs .pc").forEach(p => { p.hidden = !(c === "todos" || p.dataset.cat === c); p.classList.toggle("pc-feat-off", c !== "todos"); });
+  }));
+}
+
 /* Perguntas frequentes */
 const FAQ = [
   ["O que é assessoria imobiliária?","É um atendimento completo, antes, durante e depois do negócio. A gente não só mostra o imóvel: orienta, compara, explica documentos, financiamento e riscos, para você decidir com informação certa e segurança."],
