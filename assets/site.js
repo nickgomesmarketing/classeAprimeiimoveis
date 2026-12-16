@@ -52,6 +52,7 @@ if (hasIO && !reduce){
     const sib = [...el.parentElement.children].filter(c => c.classList.contains("rv"));
     const i = sib.indexOf(el); if (i > 0) el.style.transitionDelay = Math.min(i * 90, 360) + "ms";
     if (el.getBoundingClientRect().top > vh * .92){ el.classList.add("pre"); revObs.observe(el); }
+    else if (el.classList.contains("rv-seq")){ el.classList.add("pre"); setTimeout(() => el.classList.remove("pre"), 500); }
   });
 }
 
