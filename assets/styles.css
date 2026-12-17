@@ -1516,3 +1516,15 @@ h1{font-size:clamp(28px,3.4vw,40px);line-height:1.15}
 }
 @media (max-width:860px){.hero.hero-l>.wrap{display:flex!important;flex-direction:column;align-items:stretch}.hero.hero-l>.wrap>.hl-art{order:-1;flex:none}}
 @media (max-width:860px){.hero.hero-l>.wrap{gap:0!important;row-gap:0!important}.hero.hero-l>.wrap>.hl-art{width:96px;margin:0 0 20px 6px}}
+/* lançamentos destacados da headline: painel branco */
+.hero .lanc>.wrap{background:#fff;border-radius:28px;padding:clamp(20px,2.4vw,32px)!important;box-shadow:0 40px 80px -40px rgba(0,0,0,.55)}
+.hero .lanc{padding-bottom:clamp(30px,3.4vw,44px);margin-top:clamp(6px,1vw,14px)}
+.hero .lanc .lanc-h b{color:var(--ink)}
+.hero .lanc .lanc-h span{color:var(--muted)}
+.hero .lanc .lanc-nav button{border-color:var(--line);color:var(--vinho);background:#fff}
+.hero .lanc .lanc-nav button:hover{background:var(--vinho);border-color:var(--vinho);color:#fff}
+.hero .lanc .lc{border:1px solid var(--line);box-shadow:0 18px 36px -24px rgba(60,10,35,.35)}
+.hero .lanc .lc:hover{box-shadow:0 26px 44px -22px rgba(60,10,35,.45);border-color:var(--mauve)}
+.hero .lanc .lanc-note{color:var(--muted);margin:14px 0 0}
+@media (min-width:1201px){.hero .lanc>.wrap{max-width:1232px}}
+@media (max-width:860px){.hero .lanc>.wrap{margin-inline:12px;border-radius:22px;padding:18px 14px 16px!important}}
