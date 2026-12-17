@@ -286,6 +286,30 @@ if ($("#mini")){
   mini();
 }
 
+/* Pedido de simulação (aba Simulação e contato): nada é calculado nem salvo, só monta a mensagem do WhatsApp */
+if ($("#f-simc")){
+  const q = new URLSearchParams(location.search);
+  $("#sc-cidade").innerHTML = CIDADES.map(c => `<option>${c}</option>`).join("");
+  const fmt = v => { const d = String(v).replace(/\D/g, "").replace(/^0+/, "").slice(0, 10); return d ? "R$ " + Number(d).toLocaleString("pt-BR") : ""; };
+  $$("#f-simc [data-money]").forEach(el => el.addEventListener("input", () => { el.value = fmt(el.value); upd(); }));
+  $("#sc-idade").addEventListener("input", e => { e.target.value = e.target.value.replace(/\D/g, "").slice(0, 2); upd(); });
+  const imovel = (q.get("imovel") || "").slice(0, 120);
+  if (q.get("valor")) $("#sc-valor").value = fmt(q.get("valor"));
+  const val = id => $(id).value.trim() || "não informado";
+  const msg = () => `Olá, Charlene! Sou ${$("#sc-nome").value.trim()} e quero uma simulação de financiamento.\n\n` +
+    (imovel ? `Imóvel de interesse: ${imovel}\n` : "") +
+    `Tipo de imóvel: ${$("#sc-tipo").value}\nCidade: ${$("#sc-cidade").value}\nValor do imóvel: ${val("#sc-valor")}\nEntrada disponível: ${val("#sc-entrada")}\nRenda familiar mensal: ${val("#sc-renda")}\nIdade: ${$("#sc-idade").value ? $("#sc-idade").value + " anos" : "não informada"}\nTipo de renda: ${$("#sc-trab").value}\nUsar FGTS: ${$("#sc-fgts").value}\n\nPode simular para mim?`;
+  const upd = () => $("#sc-send").href = waLink(msg());
+  $$("#f-simc input, #f-simc select").forEach(el => el.addEventListener("input", upd));
+  $$("#f-simc select").forEach(el => el.addEventListener("change", upd));
+  upd();
+  guard($("#sc-send"), "#sc-err", () => [
+    {ok: $("#sc-nome").value.trim().length > 1, msg:"Informe o seu nome.", el:$("#sc-nome")},
+    {ok: $("#sc-aceite").checked, msg:"Para continuar, aceite a Política de Privacidade e os Termos de Uso.", el:$("#sc-aceite")}
+  ]);
+  $("#f-simc").addEventListener("submit", e => e.preventDefault());
+}
+
 /* Formulário de avaliação */
 if ($("#f-sell")){
   $("#v-cidade").innerHTML = CIDADES.map(c => `<option>${c}</option>`).join("");
@@ -352,8 +376,8 @@ if (cards){
     ok:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'
   };
   const ico = t => /dorm/.test(t) ? IC.dorm : /vaga/.test(t) ? IC.vaga : /m²/.test(t) ? IC.area : IC.ok;
-  const sim = p => `simulador.html?valor=${p.preco}&entrada=${Math.round(p.preco * .2)}`;
-  const card = (p, big) => `<article class="card${big ? " card-feat" : ""}"><div class="ph has-img"><img src="assets/img/ilus/imovel-${p.img}.jpg" alt="${p.nome}" loading="lazy" width="900" height="675"><span class="tag">${big ? "Destaque · Exemplo" : "Exemplo"}</span><span class="ilus">Imagem ilustrativa</span><span class="card-city">${p.cid}</span></div><div class="b"><span class="loc">${p.tipo}</span><h3>${p.nome}</h3><div class="specs">${p.specs.map(s => `<span>${ico(s)}${s}</span>`).join("")}</div><div class="act"><div class="pr"><small>Valor de venda</small><span class="price">${brl(p.preco)}</span></div><div class="card-cta"><a class="btn btn-p" href="${waLink(`Olá! Tenho interesse no imóvel "${p.nome}" (${p.tipo} em ${p.cid}), anunciado por ${brl(p.preco)} no site da Classe A Prime.`)}" target="_blank" rel="noopener">Tenho interesse<svg class="ico"><use href="#arrow"/></svg></a><a class="card-sim" href="${sim(p)}">Simular parcela</a></div></div></div></article>`;
+  const sim = p => `contato.html?valor=${p.preco}&imovel=${encodeURIComponent(p.nome)}#simular`;
+  const card = (p, big) => `<article class="card${big ? " card-feat" : ""}"><div class="ph has-img"><img src="assets/img/ilus/imovel-${p.img}.jpg" alt="${p.nome}" loading="lazy" width="900" height="675"><span class="tag">${big ? "Destaque · Exemplo" : "Exemplo"}</span><span class="ilus">Imagem ilustrativa</span><span class="card-city">${p.cid}</span></div><div class="b"><span class="loc">${p.tipo}</span><h3>${p.nome}</h3><div class="specs">${p.specs.map(s => `<span>${ico(s)}${s}</span>`).join("")}</div><div class="act"><div class="pr"><small>Valor de venda</small><span class="price">${brl(p.preco)}</span></div><div class="card-cta"><a class="btn btn-p" href="${waLink(`Olá! Tenho interesse no imóvel "${p.nome}" (${p.tipo} em ${p.cid}), anunciado por ${brl(p.preco)} no site da Classe A Prime.`)}" target="_blank" rel="noopener">Tenho interesse<svg class="ico"><use href="#arrow"/></svg></a><a class="card-sim" href="${sim(p)}">Simular financiamento</a></div></div></div></article>`;
   $$("[data-n]").forEach(el => { const f = el.dataset.n; el.textContent = IMOVEIS.filter(p => f === "todos" || p.t === f).length; });
   const render = f => { const list = IMOVEIS.filter(p => f === "todos" || p.t === f).slice(0, limit); let html = list.map((p, k) => card(p, feat && f === "todos" && k === 0)).join("");
     const rest = list.length - (feat && f === "todos" ? 1 : 0);
@@ -467,7 +491,7 @@ function nextStep(){
     const s = flow[stepIdx];
     say(s.q, () => options(s.o, v => {
       answers[s.k] = v; stepIdx++;
-      if (s.hint && v === "Quanto consigo financiar") say("Dica: o simulador do site mostra uma estimativa na hora, na aba Simulador. Vou também passar sua dúvida para a equipe.", nextStep);
+      if (s.hint && v === "Quanto consigo financiar") say("A Charlene faz a simulação com os números reais do seu perfil, nos principais bancos. Vou passar sua dúvida para ela.", nextStep);
       else nextStep();
     }));
   } else say("Perfeito. Como você se chama?", () => askText("Digite seu nome", nome => { answers.nome = nome; consent(); }));

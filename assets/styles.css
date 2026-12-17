@@ -1528,3 +1528,11 @@ h1{font-size:clamp(28px,3.4vw,40px);line-height:1.15}
 .hero .lanc .lanc-note{color:var(--muted);margin:14px 0 0}
 @media (min-width:1201px){.hero .lanc>.wrap{max-width:1232px}}
 @media (max-width:860px){.hero .lanc>.wrap{margin-inline:12px;border-radius:22px;padding:18px 14px 16px!important}}
+/* Simulação e contato */
+.sc-hero .cta2-form .row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.sc-note{font-size:12px;color:var(--muted);margin:2px 0 0;text-align:center}
+.sc-banks{position:relative;z-index:2;margin-top:clamp(-56px,-3.6vw,-30px)}
+.sc-banks .sm-banks{margin-top:0;background:#fff;box-shadow:0 24px 50px -30px rgba(60,10,35,.45)}
+.sc-ch{margin-top:0;padding-top:clamp(48px,6vw,80px)}
+.sc-ch-h{margin-bottom:clamp(22px,2.6vw,32px)}
+@media (max-width:480px){.sc-hero .cta2-form .row2{grid-template-columns:minmax(0,1fr)}}

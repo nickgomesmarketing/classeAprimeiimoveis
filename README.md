@@ -10,18 +10,18 @@ Feito por Nick Gomes.
 | `index.html` | Início, com a prévia de cada parte do site |
 | `quem-somos.html` | Quem somos, como trabalhamos, valores, serviços e visão de futuro |
 | `imoveis.html` | Imóveis à venda, com filtro por tipo |
-| `simulador.html` | Simulador de financiamento (pelo imóvel ou pela renda) com envio para o WhatsApp |
+| `simulador.html` | Endereço antigo: redireciona para a aba Simulação e contato |
 | `vender.html` | Anuncie ou avalie seu imóvel |
 | `equipe.html` | Equipe |
 | `depoimentos.html` | Depoimentos e entregas de chaves |
 | `conteudos.html` | Conteúdos |
 | `corretores.html` | Seja corretor parceiro |
-| `contato.html` | Dúvidas e contato |
+| `contato.html` | Simulação e contato: pedido de simulação enviado à Charlene pelo WhatsApp (o site não calcula parcelas nem salva dados), canais e dúvidas |
 
 ## Arquivos compartilhados
 
 - `assets/styles.css`: visual de todas as páginas (cores, tipografia, layout e animações).
-- `assets/site.js`: menu, animações, simulador, formulários, imóveis, perguntas frequentes e assistente virtual.
+- `assets/site.js`: menu, animações, pedido de simulação, formulários, imóveis, perguntas frequentes e assistente virtual.
 - `assets/img/`: fotos da Charlene, favicon (`favicon.svg`, `favicon-32.png`, `apple-touch-icon.png`) e ícones 192/512. O `favicon.ico` também fica na raiz.
 - O logo do cabeçalho e do rodapé é vetorial (letras em contorno), definido no `<symbol id="logo">` de cada página.
 - `assets/img/ilus/`: **imagens ilustrativas** de bancos gratuitos (Pexels), só para a prévia: imóveis de exemplo, equipe, entregas de chaves e capas dos conteúdos. Cada uma aparece com o selo "Imagem ilustrativa".
