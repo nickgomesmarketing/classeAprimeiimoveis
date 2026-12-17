@@ -1536,3 +1536,32 @@ h1{font-size:clamp(28px,3.4vw,40px);line-height:1.15}
 .sc-ch{margin-top:0;padding-top:clamp(48px,6vw,80px)}
 .sc-ch-h{margin-bottom:clamp(22px,2.6vw,32px)}
 @media (max-width:480px){.sc-hero .cta2-form .row2{grid-template-columns:minmax(0,1fr)}}
+/* ===== Destaques do topo do início (propostas hv-1, hv-2, hv-3) ===== */
+.hx-eb i{font-style:normal;opacity:.6}
+.hx-dot{display:none}
+.hx-chips{display:none}
+/* Proposta 1: rosé + serifa */
+.hv-1 .hero-l .hx-eb{display:inline-flex!important;align-items:center;gap:8px;justify-self:start;width:max-content;max-width:100%;padding:7px 14px 7px 10px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(231,185,206,.35);color:#E7B9CE}
+.hv-1 .hero-l .hx-eb b{color:#fff;font-weight:700}
+.hv-1 .hero-l .hx-dot{display:block;width:8px;height:8px;border-radius:50%;background:#E7B9CE;box-shadow:0 0 0 4px rgba(231,185,206,.18)}
+.hv-1 .hero-l h1 .hl{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:600;color:#E7B9CE;letter-spacing:0}
+.hv-1 .hero-l .hx-lead{color:#EBD3DE}
+.hv-1 .hero-l .hx-lead b{color:#fff;font-weight:700}
+/* Proposta 2: marca-texto + selos */
+.hv-2 .hero-l .hx-eb{color:#E7B9CE}
+.hv-2 .hero-l .hx-eb b{color:#fff}
+.hv-2 .hero-l h1 .hl{background:linear-gradient(transparent 62%,rgba(231,185,206,.42) 62%,rgba(231,185,206,.42) 92%,transparent 92%);padding:0 .08em;margin:0 -.08em}
+.hv-2 .hero-l .hx-lead{color:#EBD3DE}
+.hv-2 .hero-l .hx-lead b{color:#fff}
+/* Proposta 3: segunda linha inteira em serifa rosé */
+.hv-3 .hero-l .hx-eb{color:#E7B9CE;letter-spacing:.16em}
+.hv-3 .hero-l .hx-eb b{color:#fff}
+.hv-3 .hero-l h1 .hl{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:600;color:#E7B9CE;letter-spacing:0}
+.hv-3 .hero-l .hx-lead{border-left:3px solid #E7B9CE;padding-left:16px;color:#EBD3DE}
+.hv-3 .hero-l .hx-lead b{color:#fff}
+.hx-eb i{margin:0 .45em}
+.hv-1 .hero-l .hx-eb i{margin:0 .2em}
+.hv-2 .hero-l h1 .hl{background:linear-gradient(transparent 58%,rgba(231,185,206,.5) 58%,rgba(231,185,206,.5) 96%,transparent 96%);border-radius:2px}
+.hv-1 .hero-l .hx-eb{display:inline-block!important;line-height:1.5;border-radius:18px}
+.hv-1 .hero-l .hx-dot{display:inline-block;vertical-align:1px;margin-right:8px}
+@media (max-width:860px){.hv-1 .hero.hero-l>.wrap>div:first-child>.hx-eb{display:inline-block!important;min-height:0;padding:8px 14px 8px 12px;margin-bottom:14px}}

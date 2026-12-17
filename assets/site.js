@@ -34,10 +34,13 @@ if (more){
 const tw = $(".tw-h");
 if (tw && !reduce){
   const t = tw.querySelector(".tw-type"), full = t.dataset.text;
+  const hl = t.dataset.hl || "", hs = hl ? full.indexOf(hl) : -1, he = hs + hl.length;
+  const esc = x => x.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+  const build = n => hs < 0 || n <= hs ? esc(full.slice(0, n)) : esc(full.slice(0, hs)) + '<span class="hl">' + esc(full.slice(hs, Math.min(n, he))) + "</span>" + (n > he ? esc(full.slice(he, n)) : "");
   tw.classList.add("tw-on");
   let i = 0;
   const step = () => {
-    t.textContent = full.slice(0, ++i);
+    t.innerHTML = build(++i);
     if (i < full.length){ const ch = full[i - 1]; setTimeout(step, (ch === " " ? 70 : 40) + Math.random() * 45); }
     else setTimeout(() => tw.classList.add("tw-done"), 2600);
   };
