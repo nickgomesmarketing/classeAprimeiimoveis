@@ -1565,3 +1565,19 @@ h1{font-size:clamp(28px,3.4vw,40px);line-height:1.15}
 .hv-1 .hero-l .hx-eb{display:inline-block!important;line-height:1.5;border-radius:18px}
 .hv-1 .hero-l .hx-dot{display:inline-block;vertical-align:1px;margin-right:8px}
 @media (max-width:860px){.hv-1 .hero.hero-l>.wrap>div:first-child>.hx-eb{display:inline-block!important;min-height:0;padding:8px 14px 8px 12px;margin-bottom:14px}}
+/* Equipe: Viviane em destaque */
+.eq-grid-1{grid-template-columns:minmax(0,3fr) minmax(0,1fr)}
+.eqv{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);border-radius:24px;overflow:hidden;border:1px solid var(--line);background:#fff}
+.eqv-ph{position:relative;min-height:420px;background:var(--rose)}
+.eqv-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:45% 20%}
+.eqv-b{padding:clamp(26px,3.2vw,44px);display:flex;flex-direction:column;justify-content:center;gap:16px}
+.eqv-q{width:38px;height:auto;color:var(--mauve)}
+.eqv blockquote{margin:0;display:grid;gap:12px}
+.eqv blockquote p{margin:0;font-size:clamp(16px,1.35vw,18.5px);line-height:1.6;color:var(--ink)}
+.eqv blockquote .eqv-hl{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:clamp(19px,1.7vw,23px);color:var(--vinho)}
+.eqv-who{display:grid;gap:2px;padding-top:14px;border-top:1px solid var(--line)}
+.eqv-who b{font-size:18px;color:var(--ink)}
+.eqv-who span{font-size:14px;color:var(--muted)}
+.eqv-btn{align-self:flex-start}
+@media (max-width:1000px){.eq-grid-1{grid-template-columns:minmax(0,1fr)}.eq-grid-1 .eqm-cta{min-height:0}}
+@media (max-width:700px){.eqv{grid-template-columns:minmax(0,1fr)}.eqv-ph{min-height:0;aspect-ratio:4/4.2}}
