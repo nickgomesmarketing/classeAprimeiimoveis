@@ -58,3 +58,10 @@ Site estático: basta publicar o conteúdo deste repositório na raiz do domíni
   - Casa Silmara (Sumaré) e terreno do Jardim Manacás (SBO): sem ficha.
   - Chácara Green Village e terreno do Estância Hípica: sem fotos.
   - Portal Torres de Boreal, Riviera Home Resort, Vila Botanique, Di Capri, Residencial Vicensi e Wyn Residence: só aparecem no Instagram, sem fotos no Drive.
+
+## Publicação
+
+- **Site oficial:** https://classeaprimeimoveis.com.br, na conta de hospedagem u345407687.
+- **Prévia:** https://classeaprimeimoveis.nickgomes.com, na conta de hospedagem u865215938.
+- **Deploy:** as duas saem deste repositório (branch `main`) por deploy automático da Hostinger. Cada push atualiza os dois sites.
+- **SEO:** o `canonical`, o `sitemap.xml` e o `robots.txt` apontam para o .com.br, para o Google indexar o domínio oficial e não a prévia.

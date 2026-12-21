@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://classeaprimeimoveis.com.br/sitemap.xml
