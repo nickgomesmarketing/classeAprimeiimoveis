@@ -1,0 +1,6 @@
+# Protege a pasta do Git e as notas internas do repositório
+RedirectMatch 404 /\.git
+<FilesMatch "^(README\.md|\.gitignore)$">
+  Require all denied
+</FilesMatch>
+Options -Indexes
