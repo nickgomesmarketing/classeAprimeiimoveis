@@ -45,3 +45,16 @@ Feito por Nick Gomes.
 ## Publicação
 
 Site estático: basta publicar o conteúdo deste repositório na raiz do domínio (por exemplo, pela implantação automática do GitHub na Hostinger).
+
+## Imóveis e lançamentos
+
+- **Imóveis à venda:** a lista fica em `src/data/imoveis.json`, no projeto que gera o site. As fotos ficam em `assets/img/imoveis/`: `<id>-c.jpg` é a capa e `<id>-0.jpg` em diante, a galeria.
+  - Fonte: a pasta "Imóveis terceiros" do Drive da Charlene, com as fichas .docx e a planilha, cruzada com o Instagram.
+  - Nomes de proprietários, endereços com quadra e lote e dados das fichas de captação não aparecem no site.
+  - O preço só aparece quando já é divulgado no anúncio ou no Instagram. Nos outros casos, o site mostra "Sob consulta".
+- **Lançamentos:** ficam na lista `LANC` em `src/build.py`, com capas em `assets/img/lanc/`. Os valores "a partir de" vêm das tabelas das construtoras.
+  - Residencial Cachoeira e Jardim do Éden ainda não têm foto e mostram "Fotos em breve".
+- **Ficaram de fora por falta de dados ou de fotos no Drive:**
+  - Casa Silmara (Sumaré) e terreno do Jardim Manacás (SBO): sem ficha.
+  - Chácara Green Village e terreno do Estância Hípica: sem fotos.
+  - Portal Torres de Boreal, Riviera Home Resort, Vila Botanique, Di Capri, Residencial Vicensi e Wyn Residence: só aparecem no Instagram, sem fotos no Drive.
