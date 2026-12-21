@@ -1661,3 +1661,16 @@ button.card-sim{background:none;border:0;padding:0;cursor:pointer;font:inherit;f
 .imv-info .specs span{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;font-weight:600;color:var(--ink);padding:7px 12px;border-radius:999px;background:var(--rose);border:1px solid var(--line)}
 .imv-info .specs svg{width:17px;height:17px;flex:none;color:var(--vinho)}
 .lc-noimg{padding-bottom:44px}
+/* setas nas fotos dos cartões */
+.card .ph[data-id]{position:relative;touch-action:pan-y}
+.ph-link{position:absolute;inset:0;z-index:1}
+.card .ph .tag,.card .ph .ph-n,.card .ph .card-city{pointer-events:none;z-index:2}
+.ph-n b{font-weight:700}
+.ph-arw{position:absolute;top:50%;z-index:3;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;border:0;display:grid;place-items:center;background:rgba(255,255,255,.92);color:var(--vinho);cursor:pointer;box-shadow:0 6px 16px -6px rgba(0,0,0,.45);transition:opacity .15s,background .15s}
+.ph-arw:hover{background:#fff}
+.ph-arw:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.ph-arw svg{width:18px;height:18px}
+.ph-prev{left:10px}.ph-prev svg{transform:rotate(180deg)}
+.ph-next{right:10px}
+@media (hover:hover){.card .ph .ph-arw{opacity:.85}.card .ph:hover .ph-arw{opacity:1}}
+.card:hover .ph img{transform:none}

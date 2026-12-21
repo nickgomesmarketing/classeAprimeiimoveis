@@ -387,7 +387,7 @@ const imvShow = i => {
   const th = imv.querySelector(".imv-th"), cur = th.querySelector(`button[aria-current="true"]`); if (cur) th.scrollTo({left: cur.offsetLeft - th.clientWidth / 2 + cur.clientWidth / 2, behavior:"smooth"});
 };
 const imvClose = () => { if (!imv || imv.hidden) return; imv.hidden = true; document.documentElement.classList.remove("imv-on"); if (location.hash === "#" + (imvP && imvP.id)) history.replaceState(null, "", location.pathname + location.search); if (imvBack) imvBack.focus(); };
-const imvOpen = (id, from) => {
+const imvOpen = (id, from, start) => {
   const p = IMOVEIS.find(x => x.id === id); if (!p) return;
   if (!imv){
     imv = document.createElement("div"); imv.className = "imv"; imv.hidden = true;
@@ -410,16 +410,16 @@ const imvOpen = (id, from) => {
     <div class="imv-a"><a class="btn btn-p" href="${waImovel(p)}" target="_blank" rel="noopener"><svg class="ico"><use href="#wa"/></svg>Quero visitar</a><a class="btn btn-o" href="${simLink(p)}">Simular financiamento</a></div>
     ${p.ig ? `<a class="imv-ig" href="https://www.instagram.com/classeaprime.imoveis/${p.ig}/" target="_blank" rel="noopener">Ver o post no Instagram<svg class="ico"><use href="#arrow"/></svg></a>` : ""}`;
   imv.hidden = false; document.documentElement.classList.add("imv-on");
-  imvShow(0);
+  imvShow(start || 0);
   if (location.hash !== "#" + p.id) history.replaceState(null, "", "#" + p.id);
   imv.querySelector(".imv-x").focus();
 };
-document.addEventListener("click", e => { const b = e.target.closest("[data-imv]"); if (b){ e.preventDefault(); imvOpen(b.dataset.imv, b); } });
+document.addEventListener("click", e => { const b = e.target.closest("[data-imv]"); if (b){ e.preventDefault(); const ph = b.closest(".ph"); imvOpen(b.dataset.imv, b, ph ? +ph.dataset.i || 0 : 0); } });
 
 if (cards){
   const limit = +cards.dataset.limit || IMOVEIS.length;
   const feat = cards.dataset.featured === "1";
-  const card = (p, big) => `<article class="card${big ? " card-feat" : ""}"><a class="ph has-img" href="#${p.id}" data-imv="${p.id}" aria-label="Ver fotos e detalhes: ${esc(p.nome)}"><img src="${IMG(p, "c")}" alt="${esc(p.nome)}" loading="lazy" width="880" height="660">${p.dest ? `<span class="tag">Destaque</span>` : ""}<span class="ph-n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-8 8"/></svg>${p.n} fotos</span><span class="card-city">${esc(p.cid)}</span></a><div class="b"><span class="loc">${esc(p.tipo)} · ${esc(p.bairro)}</span><h3><a href="#${p.id}" data-imv="${p.id}">${esc(p.nome)}</a></h3><div class="specs">${p.specs.map(s => `<span>${ico(s)}${esc(s)}</span>`).join("")}</div><div class="act"><div class="pr"><small>Valor de venda</small><span class="price${p.preco ? "" : " price-c"}">${precoTxt(p)}</span></div><div class="card-cta"><a class="btn btn-p" href="${waImovel(p)}" target="_blank" rel="noopener">Tenho interesse<svg class="ico"><use href="#arrow"/></svg></a><button type="button" class="card-sim" data-imv="${p.id}">Ver fotos e detalhes</button></div></div></div></article>`;
+  const card = (p, big) => `<article class="card${big ? " card-feat" : ""}"><div class="ph has-img" data-id="${p.id}" data-i="0"><img src="${IMG(p, "c")}" alt="${esc(p.nome)}, foto 1 de ${p.n}" loading="lazy" width="880" height="660"><a class="ph-link" href="#${p.id}" data-imv="${p.id}" aria-label="Ver fotos e detalhes: ${esc(p.nome)}"></a>${p.dest ? `<span class="tag">Destaque</span>` : ""}<span class="ph-n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-8 8"/></svg><span><b>1</b>/${p.n}</span></span>${p.n > 1 ? `<button type="button" class="ph-arw ph-prev" data-ph="-1" aria-label="Foto anterior"><svg class="ico"><use href="#arrow"/></svg></button><button type="button" class="ph-arw ph-next" data-ph="1" aria-label="Próxima foto"><svg class="ico"><use href="#arrow"/></svg></button>` : ""}<span class="card-city">${esc(p.cid)}</span></div><div class="b"><span class="loc">${esc(p.tipo)} · ${esc(p.bairro)}</span><h3><a href="#${p.id}" data-imv="${p.id}">${esc(p.nome)}</a></h3><div class="specs">${p.specs.map(s => `<span>${ico(s)}${esc(s)}</span>`).join("")}</div><div class="act"><div class="pr"><small>Valor de venda</small><span class="price${p.preco ? "" : " price-c"}">${precoTxt(p)}</span></div><div class="card-cta"><a class="btn btn-p" href="${waImovel(p)}" target="_blank" rel="noopener">Tenho interesse<svg class="ico"><use href="#arrow"/></svg></a><button type="button" class="card-sim" data-imv="${p.id}">Ver fotos e detalhes</button></div></div></div></article>`;
   const sel = $("#f-cid");
   let fT = "todos", fC = "";
   const match = p => (fT === "todos" || p.t === fT) && (!fC || p.cid === fC);
@@ -435,6 +435,19 @@ if (cards){
   if (sel) sel.addEventListener("change", () => { fC = sel.value; render(); });
   render();
 }
+/* setas e arraste nas fotos dos cartões */
+const phGo = (ph, d) => {
+  const p = IMOVEIS.find(x => x.id === ph.dataset.id); if (!p || p.n < 2) return;
+  const i = ((+ph.dataset.i || 0) + d + p.n) % p.n; ph.dataset.i = i;
+  const img = ph.querySelector("img"); img.src = i === 0 ? IMG(p, "c") : IMG(p, i); img.alt = `${p.nome}, foto ${i + 1} de ${p.n}`;
+  ph.querySelector(".ph-n b").textContent = i + 1;
+  const nx = new Image(); nx.src = IMG(p, (i + 1) % p.n || "c");
+};
+document.addEventListener("click", e => { const b = e.target.closest("[data-ph]"); if (b){ e.preventDefault(); e.stopPropagation(); phGo(b.closest(".ph"), +b.dataset.ph); } }, true);
+let phX = null, phY = null;
+document.addEventListener("touchstart", e => { const ph = e.target.closest(".card .ph[data-id]"); if (ph){ phX = e.touches[0].clientX; phY = e.touches[0].clientY; } else phX = null; }, {passive:true});
+document.addEventListener("touchend", e => { if (phX === null) return; const ph = e.target.closest(".card .ph[data-id]"); if (!ph) return; const dx = e.changedTouches[0].clientX - phX, dy = e.changedTouches[0].clientY - phY; if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)){ phGo(ph, dx < 0 ? 1 : -1); ph.dataset.sw = Date.now(); } phX = null; });
+document.addEventListener("click", e => { const ph = e.target.closest(".card .ph[data-id]"); if (ph && ph.dataset.sw && Date.now() - ph.dataset.sw < 400){ e.preventDefault(); e.stopPropagation(); } }, true);
 const imvHash = () => { const id = location.hash.slice(1); if (id && IMOVEIS.some(p => p.id === id)) imvOpen(id); };
 imvHash(); addEventListener("hashchange", imvHash);
 
