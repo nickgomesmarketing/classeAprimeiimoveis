@@ -63,4 +63,5 @@ Site estático: basta publicar o conteúdo deste repositório na raiz do domíni
 
 - **Site oficial:** https://classeaprimeimoveis.com.br, na conta de hospedagem u345407687.
 - **Deploy:** o site sai deste repositório (branch `main`) por deploy automático da Hostinger. Cada push atualiza o site no ar. A antiga prévia em classeaprimeimoveis.nickgomes.com foi excluída em 21/12/2026.
+- **Endereços:** as páginas abrem sem ".html", por exemplo /quem-somos e /imoveis. O `.htaccess` serve a página certa e redireciona (301) os endereços antigos com ".html" para os novos, mantendo os parâmetros.
 - **SEO:** o `canonical`, o `sitemap.xml` e o `robots.txt` apontam para o .com.br, para o Google indexar o domínio oficial.
