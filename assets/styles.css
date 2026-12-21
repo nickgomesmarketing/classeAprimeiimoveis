@@ -1674,3 +1674,4 @@ button.card-sim{background:none;border:0;padding:0;cursor:pointer;font:inherit;f
 .ph-next{right:10px}
 @media (hover:hover){.card .ph .ph-arw{opacity:.85}.card .ph:hover .ph-arw{opacity:1}}
 .card:hover .ph img{transform:none}
+.filters button[hidden]{display:none!important}

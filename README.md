@@ -48,7 +48,7 @@ Site estático: basta publicar o conteúdo deste repositório na raiz do domíni
 
 ## Imóveis e lançamentos
 
-- **Imóveis à venda:** a lista fica em `src/data/imoveis.json`, no projeto que gera o site. As fotos ficam em `assets/img/imoveis/`: `<id>-c.jpg` é a capa e `<id>-0.jpg` em diante, a galeria.
+- **Imóveis à venda:** a lista fica em `src/data/imoveis.json`, no projeto que gera o site. O site mostra só os imóveis de terceiros que estão no Instagram, com as informações das legendas: Macknight, Estância Hípica, casa e terreno do Solar das Esmeraldas. Os outros 16 do Drive ficam guardados em `src/data/imoveis-aguardando-instagram.json`, com as fotos já tratadas, e voltam quando forem postados. As fotos ficam em `assets/img/imoveis/`: `<id>-c.jpg` é a capa e `<id>-0.jpg` em diante, a galeria.
   - Fonte: a pasta "Imóveis terceiros" do Drive da Charlene, com as fichas .docx e a planilha, cruzada com o Instagram.
   - Nomes de proprietários, endereços com quadra e lote e dados das fichas de captação não aparecem no site.
   - O preço só aparece quando já é divulgado no anúncio ou no Instagram. Nos outros casos, o site mostra "Sob consulta".
