@@ -283,7 +283,7 @@ if ($("#mini")){
     const V = num($("#m-valor")), E = Math.min(num($("#m-entrada")), V), i = Math.pow(1.115, 1/12) - 1;
     const r = parcela(Math.max(V - E, 0), 360, i, "SAC");
     $("#m-out").textContent = brl2(r.first);
-    $("#m-go").href = "simulador.html?valor=" + V + "&entrada=" + E;
+    $("#m-go").href = "/simulador?valor=" + V + "&entrada=" + E;
   };
   ["#m-valor","#m-entrada"].forEach(s => $(s).addEventListener("input", mini));
   mini();
@@ -364,7 +364,7 @@ const IMOVEIS = [{"id":"casa-macknight","t":"casa","tipo":"Casa em condomínio",
 const cards = $("#cards");
 const IMG = (p, n) => `assets/img/imoveis/${p.id}-${n}.jpg`;
 const precoTxt = p => p.preco ? brl(p.preco) : "Sob consulta";
-const simLink = p => p.preco ? `contato.html?valor=${p.preco}&imovel=${encodeURIComponent(p.nome)}#simular` : `contato.html?imovel=${encodeURIComponent(p.nome)}#simular`;
+const simLink = p => p.preco ? `/contato?valor=${p.preco}&imovel=${encodeURIComponent(p.nome)}#simular` : `/contato?imovel=${encodeURIComponent(p.nome)}#simular`;
 const waImovel = p => waLink(`Olá! Tenho interesse no imóvel "${p.nome}" (${p.tipo} em ${p.cid}) que vi no site da Classe A Prime.` + (p.preco ? ` Valor anunciado: ${brl(p.preco)}.` : " Pode me passar o valor e mais detalhes?"));
 const IC = {
   dorm:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18V8M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11" r="1.6"/></svg>',
@@ -429,7 +429,7 @@ if (cards){
     let html = list.map((p, k) => card(p, big && k === 0)).join("");
     if (!list.length) html = `<p class="cards-empty">Nenhum imóvel com esse filtro agora. <a href="${waLink("Olá! Vim pelo site e não encontrei o imóvel que procuro. Posso contar o que preciso?")}" target="_blank" rel="noopener">Conte o que você procura</a> e a equipe busca para você.</p>`;
     const rest = list.length - (big ? 1 : 0);
-    if (feat && list.length && rest % 3 !== 0) html += `<a class="card card-sell" href="vender.html"><span class="cs-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.4"/></svg></span><b>Quer vender o seu imóvel?</b><span>Avaliamos com base no mercado da região e anunciamos nos principais portais.</span><span class="cs-l">Solicitar avaliação<svg class="ico"><use href="#arrow"/></svg></span></a>`;
+    if (feat && list.length && rest % 3 !== 0) html += `<a class="card card-sell" href="/vender"><span class="cs-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.4"/></svg></span><b>Quer vender o seu imóvel?</b><span>Avaliamos com base no mercado da região e anunciamos nos principais portais.</span><span class="cs-l">Solicitar avaliação<svg class="ico"><use href="#arrow"/></svg></span></a>`;
     cards.innerHTML = html; counts(); };
   $$(".filters button").forEach(b => b.addEventListener("click", () => { $$(".filters button").forEach(x => x.setAttribute("aria-pressed", x === b)); fT = b.dataset.f; render(); }));
   if (sel) sel.addEventListener("change", () => { fC = sel.value; render(); });

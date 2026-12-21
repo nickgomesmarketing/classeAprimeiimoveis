@@ -1675,3 +1675,8 @@ button.card-sim{background:none;border:0;padding:0;cursor:pointer;font:inherit;f
 @media (hover:hover){.card .ph .ph-arw{opacity:.85}.card .ph:hover .ph-arw{opacity:1}}
 .card:hover .ph img{transform:none}
 .filters button[hidden]{display:none!important}
+/* rodapé: copyright e crédito centralizados */
+.legal .wrap{flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px}
+.legal .credit{display:block;width:100%;max-width:520px;padding-top:12px;border-top:1px solid #2E2A2C;color:rgba(255,255,255,.7)}
+.legal .credit a{color:#fff;font-weight:700;text-decoration:none;border-bottom:1px solid #E7B9CE;padding-bottom:1px}
+.legal .credit a:hover{color:#E7B9CE}
