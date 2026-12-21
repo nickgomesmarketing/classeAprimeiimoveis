@@ -62,6 +62,5 @@ Site estático: basta publicar o conteúdo deste repositório na raiz do domíni
 ## Publicação
 
 - **Site oficial:** https://classeaprimeimoveis.com.br, na conta de hospedagem u345407687.
-- **Prévia:** https://classeaprimeimoveis.nickgomes.com, na conta de hospedagem u865215938.
-- **Deploy:** as duas saem deste repositório (branch `main`) por deploy automático da Hostinger. Cada push atualiza os dois sites.
-- **SEO:** o `canonical`, o `sitemap.xml` e o `robots.txt` apontam para o .com.br, para o Google indexar o domínio oficial e não a prévia.
+- **Deploy:** o site sai deste repositório (branch `main`) por deploy automático da Hostinger. Cada push atualiza o site no ar. A antiga prévia em classeaprimeimoveis.nickgomes.com foi excluída em 21/12/2026.
+- **SEO:** o `canonical`, o `sitemap.xml` e o `robots.txt` apontam para o .com.br, para o Google indexar o domínio oficial.
