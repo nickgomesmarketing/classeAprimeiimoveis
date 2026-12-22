@@ -11,7 +11,7 @@ const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const hasIO = "IntersectionObserver" in window;
 
 /* Links de WhatsApp e ano */
-$$("[data-wa]").forEach(a => a.href = waLink(a.dataset.wa));
+$$("[data-wa]").forEach(a => a.href = a.dataset.waNum ? "https://wa.me/" + a.dataset.waNum + "?text=" + encodeURIComponent(a.dataset.wa) : waLink(a.dataset.wa));
 $$(".ano").forEach(e => e.textContent = new Date().getFullYear());
 
 /* Cabeçalho, menu e submenu */
@@ -479,7 +479,7 @@ $$("[data-car]").forEach(track => {
 /* Perguntas frequentes */
 const FAQ = [
   ["O que é assessoria imobiliária?","É um atendimento completo, antes, durante e depois do negócio. A gente não só mostra o imóvel: orienta, compara, explica documentos, financiamento e riscos, para você decidir com informação certa e segurança."],
-  ["O atendimento é direto com a Charlene?","O atendimento é feito pela equipe da Classe A Prime, formada e acompanhada pela Charlene, com os mesmos princípios, valores e visão da empresa. Você é atendido por um profissional preparado, com a supervisão de quem tem 15 anos de mercado."],
+  ["Quem faz o atendimento?","O atendimento é feito pela equipe de corretores da Classe A Prime, com os mesmos princípios, valores e visão da empresa, do primeiro contato à assinatura."],
   ["Vocês atendem só Nova Odessa?","Não. A sede é em Nova Odessa e atendemos toda a região: Americana, Santa Bárbara d'Oeste, Sumaré, Monte Mor, Paulínia e Hortolândia."],
   ["Quais imóveis vocês trabalham?","Imóveis novos e usados, residenciais, comerciais e industriais, além de lançamentos em parceria com construtoras, incorporadoras e loteadoras da região."],
   ["Vocês ajudam com financiamento?","Sim. Fazemos consultoria em financiamento, consórcio, leilão e investimentos. Ajudamos a entender o que cabe no seu bolso e a melhor forma de comprar, sem prometer aprovação, que depende do banco."],
@@ -487,7 +487,7 @@ const FAQ = [
   ["Vocês garantem a venda em um prazo?","Não. Ninguém pode garantir prazo de venda, valorização ou aprovação de financiamento, e a gente não promete o que não pode cumprir. O que garantimos é processo, apresentação, divulgação e atendimento."],
   ["Preciso pagar alguma coisa para ser atendido?","Não. A primeira conversa e a assessoria inicial são sem custo e sem compromisso. Você só decide depois de entender tudo."],
   ["Como começo?","Chame no WhatsApp (19) 99224-4516 ou fale com a Prime, nossa assistente virtual, aqui no site. Conte o que você procura e a nossa equipe agenda o primeiro atendimento."],
-  ["Por que escolher a Classe A Prime?","Porque aqui você não é pressionado, é orientado. A equipe é formada pela Charlene, fundadora nascida e conhecida em Nova Odessa, com 15 anos de mercado e passagem por construtoras da região."],
+  ["Por que escolher a Classe A Prime?","Porque aqui você não é pressionado, é orientado. A Classe A Prime nasceu em Nova Odessa, com mais de 15 anos de experiência no mercado imobiliário da região."],
   ["Como meus dados são usados?","O site não tem cadastro e não guarda o que você digita no formulário ou na conversa com a Prime. Essas informações só montam a mensagem que você envia pelo WhatsApp. A partir daí, seus dados são usados apenas para responder ao seu contato e dar andamento ao atendimento, conforme a Política de Privacidade."]
 ];
 $$("[data-faq]").forEach(box => {
