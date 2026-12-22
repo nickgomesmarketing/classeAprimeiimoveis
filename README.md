@@ -70,4 +70,4 @@ Site estático: basta publicar o conteúdo deste repositório na raiz do domíni
 
 - Os 6 artigos da página Conteúdos ficam em `src/artigos.py` (no projeto do site) e viram páginas próprias, como `/fgts-na-compra-do-imovel`. Regras revisadas em 22/12/2026.
 - As capas dos artigos são gráficas, sem fotos de banco de imagem.
-- A página Depoimentos foi retirada (os depoimentos eram de exemplo). `/depoimentos` redireciona para o início até haver depoimentos reais de clientes.
+- Os depoimentos do início e da página Depoimentos são textos de exemplo validados pela cliente, com a nota "Histórias de exemplo". Trocar por depoimentos reais (com autorização dos clientes) e retirar a nota.

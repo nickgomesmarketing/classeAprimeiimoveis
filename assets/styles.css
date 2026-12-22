@@ -1750,3 +1750,6 @@ main>.band.ar-hero{padding-block:clamp(44px,5vw,68px) clamp(110px,10vw,140px)}
   .ar-tab{display:block;overflow-x:auto}
   .ar-tab td:first-child{white-space:normal}
 }
+.d-note{margin-top:14px;font-size:12.5px;color:var(--muted);text-align:center}
+.cta2 .d-note,.dp-list .d-note{color:var(--muted)}
+.d-note{position:relative;z-index:3}@media (max-width:760px){.d-note{margin-top:34px}}
