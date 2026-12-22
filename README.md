@@ -65,3 +65,9 @@ Site estático: basta publicar o conteúdo deste repositório na raiz do domíni
 - **Deploy:** o site sai deste repositório (branch `main`) por deploy automático da Hostinger. Cada push atualiza o site no ar. A antiga prévia em classeaprimeimoveis.nickgomes.com foi excluída em 21/12/2026.
 - **Endereços:** as páginas abrem sem ".html", por exemplo /quem-somos e /imoveis. O `.htaccess` serve a página certa e redireciona (301) os endereços antigos com ".html" para os novos, mantendo os parâmetros.
 - **SEO:** o `canonical`, o `sitemap.xml` e o `robots.txt` apontam para o .com.br, para o Google indexar o domínio oficial.
+
+## Conteúdos e depoimentos
+
+- Os 6 artigos da página Conteúdos ficam em `src/artigos.py` (no projeto do site) e viram páginas próprias, como `/fgts-na-compra-do-imovel`. Regras revisadas em 22/12/2026.
+- As capas dos artigos são gráficas, sem fotos de banco de imagem.
+- A página Depoimentos foi retirada (os depoimentos eram de exemplo). `/depoimentos` redireciona para o início até haver depoimentos reais de clientes.
