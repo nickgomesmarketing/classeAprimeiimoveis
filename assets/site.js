@@ -299,7 +299,7 @@ if ($("#f-simc")){
   const imovel = (q.get("imovel") || "").slice(0, 120);
   if (q.get("valor")) $("#sc-valor").value = fmt(q.get("valor"));
   const val = id => $(id).value.trim() || "não informado";
-  const msg = () => `Olá, Charlene! Sou ${$("#sc-nome").value.trim()} e quero uma simulação de financiamento.\n\n` +
+  const msg = () => `Olá! Sou ${$("#sc-nome").value.trim()} e quero uma simulação de financiamento.\n\n` +
     (imovel ? `Imóvel de interesse: ${imovel}\n` : "") +
     `Tipo de imóvel: ${$("#sc-tipo").value}\nCidade: ${$("#sc-cidade").value}\nValor do imóvel: ${val("#sc-valor")}\nEntrada disponível: ${val("#sc-entrada")}\nRenda familiar mensal: ${val("#sc-renda")}\nIdade: ${$("#sc-idade").value ? $("#sc-idade").value + " anos" : "não informada"}\nTipo de renda: ${$("#sc-trab").value}\nUsar FGTS: ${$("#sc-fgts").value}\n\nPode simular para mim?`;
   const upd = () => $("#sc-send").href = waLink(msg());
@@ -347,7 +347,7 @@ if ($("#f-lead")){
 /* Formulário do corretor parceiro */
 if ($("#f-corr")){
   $("#k-cidade").innerHTML = CIDADES.map(c => `<option>${c}</option>`).join("");
-  const kMsg = () => `Olá, Charlene! Sou ${$("#k-nome").value.trim()} e vim pelo site da Classe A Prime.\n\nQuero ser corretor(a) parceiro(a).\n${$("input[name=kexp]:checked").value}.\nCidade: ${$("#k-cidade").value}\n\nPodemos conversar?`;
+  const kMsg = () => `Olá! Sou ${$("#k-nome").value.trim()} e vim pelo site da Classe A Prime.\n\nQuero ser corretor(a) parceiro(a).\n${$("input[name=kexp]:checked").value}.\nCidade: ${$("#k-cidade").value}\n\nPodemos conversar?`;
   const updK = () => $("#k-send").href = waLink(kMsg());
   ["#k-nome","#k-cidade"].forEach(s => $(s).addEventListener("input", updK));
   $$("input[name=kexp]").forEach(r => r.addEventListener("change", updK));
@@ -555,7 +555,7 @@ function nextStep(){
     const s = flow[stepIdx];
     say(s.q, () => options(s.o, v => {
       answers[s.k] = v; stepIdx++;
-      if (s.hint && v === "Quanto consigo financiar") say("A Charlene faz a simulação com os números reais do seu perfil, nos principais bancos. Vou passar sua dúvida para ela.", nextStep);
+      if (s.hint && v === "Quanto consigo financiar") say("A equipe da Classe A Prime faz a simulação com os números reais do seu perfil, nos principais bancos. Vou passar sua dúvida para ela.", nextStep);
       else nextStep();
     }));
   } else say("Perfeito. Como você se chama?", () => askText("Digite seu nome", nome => { answers.nome = nome; consent(); }));
